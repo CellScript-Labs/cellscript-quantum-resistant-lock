@@ -12,6 +12,10 @@ A downstream Rust consumer enabling only `vm-runner` with default features disab
 
 See the [unfiled issue candidate and minimal reproducer](https://github.com/CellScript-Labs/cellscript-ickb/blob/main/docs/ISSUE_NATIVE_FEATURES.md). Test the supported library feature combinations in isolation and gate CLI-only imports consistently. The same build configuration is used by all ten initial projects.
 
+### Compiler follow-up · 2026-12-12
+
+The failure remains reproducible on this repository's compiler pin. Local compiler change `af72b53ec` separates the CLI from the native library and adds a standalone VM feature check. A separate Rust consumer with default features disabled compiled with `vm-runner` alone and could reference the compiled ProtocolBundle checker. The native feature matrix and the host build of the WASM feature passed. Recheck at a published revision before retiring the compatibility entry.
+
 ## Exit compatibility inventory · Medium · Open
 
 Run `./scripts/check.sh` with compiler `1f465296` and the pinned dependencies. Inspect the [paired observations](docs/policy.json) for the [translated entry](policy/src/main.cell). For example, `BadHeader` returns 41 upstream and 5 in the translation. A client using the upstream numeric error table would need a stable way to distinguish these failures. All 16 verdicts agree. Eight of eleven rejections have different numbers. The missing field also produced the same mismatch in the [node run](docs/SIGNED_NODE.md). Distinguish the threshold policy from the SLH-DSA verifier. A shared invalid-signature exit does not describe a failure in the parent.
@@ -34,3 +38,7 @@ Rows below are one-based positions in the paired array. Only differing exits are
 Run `./scripts/check.sh` on compiler `1f465296` and compare the [transaction stream](node/src/transcript.rs) and [argument binding](node/src/authorization.rs) with the [parent Lock](policy/src/main.cell). The protocol needs `ckb-sphincs+-msg` and `ckb-sphincs+-sct` as BLAKE2b initialization parameters. The pinned source interface cannot supply these personalizations. The parent must retain the external verifier for both commitments as well as signature verification. The unsigned middle key in the mixed group is still covered by the argument hash.
 
 A bounded ordered byte stream with explicit initialization parameters and machine-readable signing context would let tools reproduce these digests. Keep signature verification as a separate guarantee. See the shared [Co-Build issue candidate and minimal vector](https://github.com/CellScript-Labs/cellscript-cobuild/blob/main/docs/ISSUE_SIGNING_DOMAINS.md) and [node measurements](docs/SIGNED_NODE.md).
+
+## Dynamic EXEC follow-up · 2026-12-12
+
+Local compiler change `79b5b531c` renders `CellDep#$position` in the obligation and ProofPlan. The legacy numeric projection stays zero. A separate VM-only consumer compiled `policy` with fail-closed code generation denied, validated each result and checked the strict proof report. All selected ELF bytes matched the pinned compiler. The change affects review metadata and can change verification identities. The issue remains open on the public pin.
