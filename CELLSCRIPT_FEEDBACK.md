@@ -1,5 +1,11 @@
 # CellScript feedback · Quantum Resistant Lock Scripts
 
+## Large records and shared signing coverage · High · Verified transport
+
+Run [the mixed bundle replay](research/mixed-bundle/) at `c4a998a86`. The 15,848-byte rotation witness and both 7,926-byte records round-trip in both admission modes without adding entry fields. A five-byte input-type field and a present empty output-type survive intact. The first group owns inputs 0 and 2. The other group begins at 1. Both sign the same extra bytes at 3. The application declares one packing operation for those bytes. Track the signature checks separately for each group. Changing the continuation or the extra has different consequences under the original transcript.
+
+Preserve raw transport and bounded reads in #144. Use the [protocol's actual signing rules](docs/WITNESS.md) under #145. Matching field sizes do not establish a common deployment or signing identity. The two-mode test and original VM replay agree for the archived cases. Automatic derivation of these relationships remains open.
+
 ## Dynamic EXEC index in proof summaries · Medium · Open
 
 Run `./scripts/check.sh` at 1f465296 and search `target/artifacts/policy.elf.meta.json` for `exec-process-replacement:CellDep#0`. The [signed comparison](docs/policy.json) demonstrates a second execution generation for the verifier at index 1. Its index depends on the runtime search. The expected summary preserves this dependence. Represent a dynamic operand explicitly alongside the hash binding. See the [Fiber case](https://github.com/CellScript-Labs/cellscript-fiber/blob/main/CELLSCRIPT_FEEDBACK.md). Execution still checks the correct hash.

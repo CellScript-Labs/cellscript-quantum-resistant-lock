@@ -1,0 +1,129 @@
+[
+  {
+    "architect": "independent",
+    "bytes": 24246,
+    "developer": "compiled-source",
+    "lock_groups": 2,
+    "policies": [
+      "target/artifacts/policy.elf",
+      "target/artifacts/policy.elf"
+    ],
+    "recipe": {
+      "actions": {
+        "continuation": {
+          "inputs": [
+            "spend"
+          ]
+        },
+        "first": {
+          "entry": {
+            "entry": {
+              "kind": "lock",
+              "name": "unlock"
+            },
+            "location": "input",
+            "port": "spend",
+            "script": {
+              "args": "0xf490bf6cf8330d86578ac6977fb9d73cc5045b235424375adf3e5d5ce19a38de",
+              "code_hash": "0x5c682e7b572ed8cd366debb1de935d07dae16d4c4d426cee160bb9c7bff8ccb0",
+              "hash_type": "data2"
+            },
+            "script_role": "lock"
+          },
+          "inputs": [
+            "spend"
+          ],
+          "outputs": [
+            "destination"
+          ]
+        },
+        "second": {
+          "entry": {
+            "entry": {
+              "kind": "lock",
+              "name": "unlock"
+            },
+            "location": "input",
+            "port": "spend",
+            "script": {
+              "args": "0xdb0861c782e0a40ef55196f8a8251a4337f7e9060915158cbe3240cb16a75974",
+              "code_hash": "0x5c682e7b572ed8cd366debb1de935d07dae16d4c4d426cee160bb9c7bff8ccb0",
+              "hash_type": "data2"
+            },
+            "script_role": "lock"
+          },
+          "inputs": [
+            "spend"
+          ]
+        }
+      },
+      "roots": [
+        "first",
+        "second",
+        "continuation"
+      ]
+    },
+    "sha256": "ed7ff4d0f33cfbe320b988441a11b2ddb93cdf633c433a35b180a8597ad808f1",
+    "signing_domain": "ckb-sphincs+-msg",
+    "stale_commitments_rejected_per_mode": 4,
+    "step": "rotation",
+    "transaction": "0x3e733a4b309eef6e898946aa94ddc4edf949a597cedbc97b2f332fc63d326809",
+    "trial": "signed",
+    "witness_bytes": [
+      15848,
+      7926,
+      23,
+      15
+    ],
+    "wrong_script_rejected": true
+  },
+  {
+    "architect": "independent",
+    "bytes": 8271,
+    "developer": "compiled-source",
+    "lock_groups": 1,
+    "policies": [
+      "target/artifacts/policy.elf"
+    ],
+    "recipe": {
+      "actions": {
+        "first": {
+          "entry": {
+            "entry": {
+              "kind": "lock",
+              "name": "unlock"
+            },
+            "location": "input",
+            "port": "spend",
+            "script": {
+              "args": "0xcd3aa0b6d41859d1f5ce0ed26143ba0efaab2dc6daa85bd4797eff886ef0a503",
+              "code_hash": "0x5c682e7b572ed8cd366debb1de935d07dae16d4c4d426cee160bb9c7bff8ccb0",
+              "hash_type": "data2"
+            },
+            "script_role": "lock"
+          },
+          "inputs": [
+            "spend"
+          ],
+          "outputs": [
+            "destination"
+          ]
+        }
+      },
+      "roots": [
+        "first"
+      ]
+    },
+    "sha256": "da3c20f50d9d8e02968cfd4e70d48cede9e6f92f3be8c0b2c888b457925c1d52",
+    "signing_domain": "ckb-sphincs+-msg",
+    "stale_commitments_rejected_per_mode": 2,
+    "step": "return",
+    "transaction": "0xdbc2e7f7e690e7aae220760e0afe47f182971e3133e5fb6c02399fbda209e8da",
+    "trial": "signed",
+    "witness_bytes": [
+      7926,
+      16
+    ],
+    "wrong_script_rejected": true
+  }
+]

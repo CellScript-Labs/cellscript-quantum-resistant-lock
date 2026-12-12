@@ -2,6 +2,8 @@
 
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
 
+**[Frozen signature groups](research/mixed-bundle/)** · Both ProtocolBundle modes reproduce two signed transactions, including a 15,848-byte first witness. The original verifier remains responsible for signatures.
+
 **Experimental research.** The signed threshold study covers SHA2-128s and SHAKE-128s, including a mixed two-of-three policy. Four signed spends were confirmed on a pinned local node. Do not use these artifacts to control funds.
 
 **[0.40 Failure ABI experiment](research/failure-abi/)** · 16/16 paired verdicts and numeric exits agree, including 11 rejections. The public baseline below remains pinned for independent reproduction.
