@@ -166,3 +166,6 @@ fn scenarios() -> Vec<Case> {
         policy("trailing byte", 1, 1, &[99], 1, false),
     ]
 }
+
+#[path = "support/signed.rs"]
+mod signed;

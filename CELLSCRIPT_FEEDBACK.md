@@ -1,10 +1,8 @@
 # CellScript feedback · Quantum Resistant Lock Scripts
 
-## Evidence boundary · High · Open
+## Dynamic EXEC index in proof summaries · Medium · Open
 
-Run `./scripts/check.sh` and examine the [10 selected cases](docs/measurements.json). The independent checker accepts this artifact. The acceptance target also requires the complete original ABI, paired transactions, both assurance modes and a signed node replay. Only two parameter sets within 65,536 bytes are exercised. A present signature can be arbitrary data in this test. Message generation, script-argument hashing, cryptographic verification, hybrid paths and all other parameter sets are outside the claim.
-
-Track these as integration gaps. No compiler defect is inferred from an unfinished protocol. Resolve them with generic role and witness bindings and compare against actual reference executions. Record each compiler change separately from the protocol revision.
+Run `./scripts/check.sh` at 1f465296 and search `target/artifacts/policy.elf.meta.json` for `exec-process-replacement:CellDep#0`. The [signed comparison](docs/policy.json) demonstrates a second execution generation for the verifier at index 1. Its index depends on the runtime search. The expected summary preserves this dependence. Represent a dynamic operand explicitly alongside the hash binding. See the [Fiber case](https://github.com/CellScript-Labs/cellscript-fiber/blob/main/CELLSCRIPT_FEEDBACK.md). Execution still checks the correct hash.
 
 ## Native library feature selection · High · Open
 

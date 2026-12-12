@@ -1,6 +1,6 @@
 # Quantum Resistant Lock Scripts in CellScript
 
-**Experimental research.** A partial translation with 10 CellScript CKB-VM scenarios. Paired original-binary replay is outstanding. Do not use these artifacts to control funds.
+**Experimental research.** Ten paired CKB-VM cases exercise a restricted threshold policy with a complete external Rust verifier. Ten earlier cases isolate envelope checks. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -22,18 +22,17 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
-The selected SLH-DSA multisig envelope admits SHA2-128s and SHAKE-128s records. It checks the four-byte header, required signer prefix, exact signature count, per-record sizes and complete consumption of the Lock field in WitnessArgs.
+[Lock policy](policy/src/main.cell) · [Signed comparison](docs/POLICY.md) · [Initial predicate study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
-[CellScript source](src/main.cell) · [Original entry](https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/082c0a19ce4e0b2c0b00f7b46f423f59a30afc71/crates/ckb-fips205-utils/src/lib.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
-
-Only two parameter sets within 65,536 bytes are exercised. A present signature can be arbitrary data in this test. Message generation, script-argument hashing, cryptographic verification, hybrid paths and all other parameter sets are outside the claim.
+The parent validates the selected envelope then delegates to the complete original Lock. The verifier remains a trusted external dependency. Other parameter sets, larger multisig payloads and the C and hybrid variants remain outside the signed comparison.
 
 ## Reproduce
 
-On Linux x86-64, install Git, Bash, Rust via rustup, a C toolchain and standard build tools. The first run needs network access.
+On Linux x86-64, install Git, Bash, Rust via rustup, curl, xz, Clang, LLVM tools and standard build tools. The first run needs network access.
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal
+rustup toolchain install 1.85.1 --profile minimal --component llvm-tools-preview --target riscv64imac-unknown-none-elf
 ./scripts/check.sh
 ```
 

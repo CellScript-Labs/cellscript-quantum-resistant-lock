@@ -1,5 +1,7 @@
 # Quantum Resistant Lock Scripts evidence · 2026-12-12
 
+This page describes the earlier isolated predicate. See the [signed Lock comparison](POLICY.md) for original-ELF evidence.
+
 ## Reference and coverage
 
 [Upstream revision](https://github.com/nervosnetwork/quantum-resistant-lock-script/tree/082c0a19ce4e0b2c0b00f7b46f423f59a30afc71) · [Entry source](https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/082c0a19ce4e0b2c0b00f7b46f423f59a30afc71/crates/ckb-fips205-utils/src/lib.rs) · [Entry history](https://github.com/nervosnetwork/quantum-resistant-lock-script/commits/082c0a19ce4e0b2c0b00f7b46f423f59a30afc71/crates/ckb-fips205-utils/src/lib.rs)
