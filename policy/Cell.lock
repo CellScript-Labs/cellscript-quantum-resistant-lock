@@ -6,11 +6,11 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "quantum-resistant-lock-policy"
 version = "0.1.0"
-source_hash = "694c7657d57e65c1b0621b7641bec57a7635c74f102f4cdc2f4d5c41fc74f3aa"
+source_hash = "15bede0425046f6ce4bd64867ddec547775e0fb80a525dc9f156af1f2e2298d8"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 
 [root]
-manifest_digest = "sha256:ff93bcf0463d27d81924449e1c8c8d14e5250cfe931a8b88116a299d8ae2a821"
+manifest_digest = "sha256:7efc977fafaca242efd11d953affbe334b30d5b90616af3618b2bdc20889111e"
 
 [dependencies]
