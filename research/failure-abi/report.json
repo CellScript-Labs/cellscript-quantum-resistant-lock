@@ -1,0 +1,174 @@
+{
+  "schema": "grand-translation-failure-abi-extension-v1",
+  "baseline": "cde3fb61ca1b29b3aea9158030037ef6ce3f040f",
+  "upstream": "082c0a19ce4e0b2c0b00f7b46f423f59a30afc71",
+  "historical_compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "control_compiler": "72c1bc7fa3f55c1218201bde1395682c7289fad6",
+  "compiler": "788968d6f1bdc04d3e7ba85af533309e0ecf8112",
+  "equivalence_proven": false,
+  "entries": {
+    "policy": {
+      "source": "policy/src/main.cell",
+      "control_source": {
+        "sha256": "8ca48fc0f50807e4506db6f4d4635d509b50362318f36e83068b98e78c1b0c50",
+        "physical_lines": 48,
+        "source_bytes": 1881
+      },
+      "mapped_source": {
+        "sha256": "d879b2705a25a318177eaed4a5044924cf4bf495d422eace7cc63341e9d14563",
+        "physical_lines": 61,
+        "source_bytes": 2675
+      },
+      "control_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "witness"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": [
+          "exec"
+        ]
+      },
+      "mapped_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "witness"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": [
+          "exec"
+        ]
+      },
+      "control_proof_records": 21,
+      "mapped_proof_records": 34,
+      "mapped_failure_proofs": 11,
+      "failure_abi": {
+        "schema": "cellscript-failure-abi-v1",
+        "assignments": [
+          {
+            "module": "slh_dsa::authorization",
+            "declaration": "PolicyError",
+            "variant": "InvalidMultisigHeader",
+            "exit": 41
+          },
+          {
+            "module": "slh_dsa::authorization",
+            "declaration": "PolicyError",
+            "variant": "InvalidParamId",
+            "exit": 40
+          },
+          {
+            "module": "slh_dsa::authorization",
+            "declaration": "PolicyError",
+            "variant": "LeftOverData",
+            "exit": 44
+          },
+          {
+            "module": "slh_dsa::authorization",
+            "declaration": "PolicyError",
+            "variant": "LockMissing",
+            "exit": 73
+          },
+          {
+            "module": "slh_dsa::authorization",
+            "declaration": "PolicyError",
+            "variant": "RequireFirstNNotMet",
+            "exit": 43
+          },
+          {
+            "module": "slh_dsa::authorization",
+            "declaration": "PolicyError",
+            "variant": "ThresholdNotMet",
+            "exit": 42
+          }
+        ]
+      },
+      "checker_accepted": true,
+      "strict_issues": 0
+    }
+  },
+  "samples": [
+    {
+      "name": "policy",
+      "entry": "policy",
+      "pairs": 16,
+      "accepted": 5,
+      "rejected": 11,
+      "before_exit_differences": 8,
+      "after_exit_differences": 0,
+      "unannotated_replay_sha256": "31af6e3bf58e0b9fb726d9be1591843217db6ca7db20e2fe07de41022cff8736",
+      "candidate_replay_sha256": "adfbaa112e09a47c371896ffb0a7b4deaf18970881e56f4ea688e249a1908a79",
+      "upstream": {
+        "elf_sha256": "055d01a0ec2a1ad0123be3f607c771af0e704f5d51a64ae419b63bf94f032e4d",
+        "elf_bytes": 222248,
+        "code_cell_shannons": 22230900000000,
+        "accepted_cycles": 183274067,
+        "rejected_cycles": 146269419,
+        "peak_stack_bytes": 250560,
+        "max_touched_bytes": 1724416
+      },
+      "control": {
+        "elf_sha256": "59b407f89478599ff26e81436044be38f121b43d5a4192cd34ee8e0890b9c394",
+        "elf_bytes": 5040,
+        "code_cell_shannons": 510100000000,
+        "accepted_cycles": 179149313,
+        "rejected_cycles": 101700681,
+        "peak_stack_bytes": 1824,
+        "max_touched_bytes": 16384
+      },
+      "mapped": {
+        "elf_sha256": "002de1e1773819ee0cce3bc029bf43ecd2ae7a1eb5c79bc6c623b1446e8aec09",
+        "elf_bytes": 6376,
+        "code_cell_shannons": 643700000000,
+        "accepted_cycles": 181170802,
+        "rejected_cycles": 102170355,
+        "peak_stack_bytes": 3136,
+        "max_touched_bytes": 16384
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+module slh_dsa::authorization;
+
+error PolicyError {
+    InvalidParamId = 40,
+    InvalidMultisigHeader = 41,
+    ThresholdNotMet = 42,
+    RequireFirstNNotMet = 43,
+    LeftOverData = 44,
+    LockMissing = 73,
+}
+
+// Structural policy for SHA2-128s and SHAKE-128s records.
+// Signature presence is distinct from signature verification.
+public lock unlock() {
+    let input = source::group_input(0);
+    require ckb::cell_lock_size(input) == 85;
+    // A missing lock has equal first and second table offsets.
+    require witness::size(input) >= 16;
+    require witness::u32_le(input, 8) != witness::u32_le(input, 4) else PolicyError::LockMissing;
+    let data = witness::bounded_lock(input, 65536);
+    require data.size > 4 else PolicyError::InvalidMultisigHeader;
+    require witness::byte(data, 0) == 128 else PolicyError::InvalidMultisigHeader;
+    let first = witness::byte(data, 1);
+    let threshold = witness::byte(data, 2);
+    let keys = witness::byte(data, 3);
+    require threshold > 0 else PolicyError::InvalidMultisigHeader;
+    require first <= threshold else PolicyError::InvalidMultisigHeader;
+    require threshold <= keys else PolicyError::InvalidMultisigHeader;
+    let mut cursor = 4;
+    let mut present = 0;
+    for i in 0..keys {
+        let flag = witness::byte(data, cursor);
+        require (flag == 98) || (flag == 99) || (flag == 110) || (flag == 111) else PolicyError::InvalidParamId;
+        cursor = cursor + 33;
+        if (flag == 99) || (flag == 111) {
+            require present < threshold else PolicyError::ThresholdNotMet;
+            present = present + 1;
+            cursor = cursor + 7856;
+        } else {
+            require i >= first else PolicyError::RequireFirstNNotMet;
+        }
+        require cursor <= data.size;
+    }
+    require present == threshold else PolicyError::ThresholdNotMet;
+    require cursor == data.size else PolicyError::LeftOverData;
+
+    // The original Lock rechecks the complete policy and signature.
+    let verifier = Hash::from_bytes(b"\x42\x7c\x61\x93\xbf\x27\xe4\x1e\xab\x2e\x6a\xd8\xf7\xbf\x11\x7d\x84\xd3\x10\xc2\xb2\xd2\x6f\x8d\xe0\x52\x7e\x40\x14\x56\x25\x4d");
+    let count = ckb::cell_count(source::cell_dep(0));
+    let mut position = count;
+    for index in 0..count {
+        if ckb::cell_data_hash_field(source::cell_dep(index)) == verifier {
+            position = index;
+            break;
+        }
+    }
+    require position < count;
+    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\x42\x7c\x61\x93\xbf\x27\xe4\x1e\xab\x2e\x6a\xd8\xf7\xbf\x11\x7d\x84\xd3\x10\xc2\xb2\xd2\x6f\x8d\xe0\x52\x7e\x40\x14\x56\x25\x4d"), 1, 49, 0, 0, 0);
+    require false;
+    true
+}

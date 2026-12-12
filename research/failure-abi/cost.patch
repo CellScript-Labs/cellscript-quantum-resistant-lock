@@ -1,0 +1,20 @@
+diff --git a/tests/support/signed.rs b/tests/support/signed.rs
+--- a/tests/support/signed.rs
++++ b/tests/support/signed.rs
+@@ -120,0 +121,16 @@
++    if verifier.is_some() {
++        use std::io::Write;
++        let parts: Vec<_> = group.vms.iter().map(|vm| {
++            let instruction: u64 = vm.pcs.values().map(|pc| pc.instruction_cycles).sum();
++            let synchronous: u64 = vm.pcs.values().map(|pc| pc.synchronous_syscall_cycles).sum();
++            json!({"program":vm.program_sha256, "instruction":instruction, "syscall":synchronous, "generation":vm.generation})
++        }).collect();
++        let overhead = group.scheduler_and_loading_cycles.unwrap();
++        let measured = group.authoritative_cycles.unwrap();
++        let attributed: u64 = parts.iter().map(|p| p["instruction"].as_u64().unwrap() + p["syscall"].as_u64().unwrap()).sum();
++        assert_eq!(measured, overhead + attributed);
++        let record = json!({"case":change, "exit":group.exit_code, "total":measured, "scheduler_and_loading":overhead, "parts":parts});
++        let dest = std::env::var("COST_FILE").unwrap();
++        let mut out = std::fs::OpenOptions::new().append(true).open(dest).unwrap();
++        writeln!(out, "{record}").unwrap();
++    }

@@ -1,0 +1,18 @@
+diff --git a/node/src/main.rs b/node/src/main.rs
+--- a/node/src/main.rs
++++ b/node/src/main.rs
+@@ -112 +112 @@
+-fn controls(tx: &Value, translated: bool, second: bool) -> Result<Vec<Control>> {
++fn controls(tx: &Value, second: bool) -> Result<Vec<Control>> {
+@@ -138 +138 @@
+-        rows.push(Control { name: "absent lock field", head: 0, exit: if translated { 67 } else { BAD_FORMAT }, tx: changed });
++        rows.push(Control { name: "absent lock field", head: 0, exit: BAD_FORMAT, tx: changed });
+@@ -167 +167 @@
+-        for c in controls(&tx, translated, second)? {
++        for c in controls(&tx, second)? {
+diff --git a/node/src/receipts.rs b/node/src/receipts.rs
+--- a/node/src/receipts.rs
++++ b/node/src/receipts.rs
+@@ -51 +51 @@
+-    let cases = controls(tx, translated, second)?;
++    let cases = controls(tx, second)?;

@@ -2,6 +2,8 @@
 
 **Experimental research.** The signed threshold study covers SHA2-128s and SHAKE-128s, including a mixed two-of-three policy. Four signed spends were confirmed on a pinned local node. Do not use these artifacts to control funds.
 
+**[0.40 Failure ABI experiment](research/failure-abi/)** · 16/16 paired verdicts and numeric exits agree, including 11 rejections. The public baseline below remains pinned for independent reproduction.
+
 | Reference | Identity |
 | --- | --- |
 | Original project | [nervosnetwork/quantum-resistant-lock-script](https://github.com/nervosnetwork/quantum-resistant-lock-script) at [`082c0a19ce4e0b2c0b00f7b46f423f59a30afc71`](https://github.com/nervosnetwork/quantum-resistant-lock-script/tree/082c0a19ce4e0b2c0b00f7b46f423f59a30afc71) |
