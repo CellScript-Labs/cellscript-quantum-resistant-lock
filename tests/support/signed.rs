@@ -14,13 +14,27 @@ enum Change {
     OneOfTwo,
     MissingFirst,
     ZeroThreshold,
+    ShakeSigned,
+    FirstAndLast,
+    FirstAndMiddle,
+    NoRequiredKey,
+    BelowThreshold,
+    InvalidShakeSignature,
 }
 
 fn digest(personal: &[u8], data: &[u8]) -> [u8; 32] {
     blake2b_simd::Params::new().hash_length(32).personal(personal).hash(data).as_bytes().try_into().unwrap()
 }
 
-fn run(program: &[u8], verifier: Option<&[u8]>, change: Change, pk: &[u8], sign: impl Fn(&[u8; 32]) -> Vec<u8>) -> Value {
+type SignFn<'a> = &'a dyn Fn(&[u8; 32]) -> Vec<u8>;
+
+struct Key<'a> {
+    flag: u8,
+    public: [u8; 32],
+    sign: SignFn<'a>,
+}
+
+fn run(program: &[u8], verifier: Option<&[u8]>, change: Change, keys: &[Key<'_>]) -> Value {
     use Change::*;
     let mut ctx = Context::new_with_deterministic_rng();
     let code = ctx.deploy_cell(Bytes::copy_from_slice(program));
@@ -29,8 +43,17 @@ fn run(program: &[u8], verifier: Option<&[u8]>, change: Change, pk: &[u8], sign:
         let dep = ctx.deploy_cell(Bytes::copy_from_slice(data));
         builder = builder.cell_dep(packed::CellDep::new_builder().out_point(dep).build());
     }
-    let multiple = matches!(change, OneOfTwo | MissingFirst);
-    let mut header = [128, 1, 1, if multiple { 2 } else { 1 }];
+    // Keep the first ten fixtures byte-for-byte identical. Index 3 is
+    // their historical unsigned placeholder. The mixed set uses real keys.
+    let (mut header, records): ([u8; 4], &[(usize, bool)]) = match change {
+        ShakeSigned => ([128, 1, 1, 1], &[(2, true)]),
+        FirstAndLast | InvalidShakeSignature => ([128, 1, 2, 3], &[(0, true), (1, false), (2, true)]),
+        FirstAndMiddle => ([128, 1, 2, 3], &[(0, true), (1, true), (2, false)]),
+        NoRequiredKey => ([128, 1, 2, 3], &[(0, false), (1, true), (2, true)]),
+        BelowThreshold => ([128, 1, 2, 3], &[(0, true), (1, false), (2, false)]),
+        OneOfTwo | MissingFirst => ([128, 1, 1, 2], &[(0, change == OneOfTwo), (3, false)]),
+        _ => ([128, 1, 1, 1], &[(0, change != Unsigned)]),
+    };
     if change == BadHeader {
         header[0] = 0;
     }
@@ -38,11 +61,9 @@ fn run(program: &[u8], verifier: Option<&[u8]>, change: Change, pk: &[u8], sign:
         header[2] = 0;
     }
     let mut binding = header.to_vec();
-    binding.push(98);
-    binding.extend(pk);
-    if multiple {
-        binding.push(110);
-        binding.extend([0x32u8; 32]);
+    for &(i, _) in records {
+        binding.push(keys[i].flag);
+        binding.extend(keys[i].public);
     }
     let mut args = digest(b"ckb-sphincs+-sct", &binding).to_vec();
     if change == OtherKeyHash {
@@ -66,25 +87,21 @@ fn run(program: &[u8], verifier: Option<&[u8]>, change: Change, pk: &[u8], sign:
     transcript.extend(&data);
     transcript.extend([0u8; 8]);
     let message = digest(b"ckb-sphincs+-msg", &transcript);
-    let mut sig = sign(&message);
-    if change == InvalidSignature {
-        sig[0] ^= 1;
-    }
     let mut bytes = header.to_vec();
-    if matches!(change, Unsigned | MissingFirst) {
-        bytes.push(98);
-        bytes.extend(pk);
-        if change == Unsigned {
-            bytes[1] = 0;
-        }
-    } else {
-        bytes.push(99);
-        bytes.extend(pk);
-        bytes.extend(sig);
+    if change == Unsigned {
+        bytes[1] = 0;
     }
-    if multiple {
-        bytes.push(110);
-        bytes.extend([0x32u8; 32]);
+    for &(i, present) in records {
+        let key = &keys[i];
+        bytes.push(key.flag + u8::from(present));
+        bytes.extend(key.public);
+        if present {
+            let mut sig = (key.sign)(&message);
+            if change == InvalidSignature || (change == InvalidShakeSignature && i == 2) {
+                sig[0] ^= 1;
+            }
+            bytes.extend(sig);
+        }
     }
     if change == Extra {
         bytes.push(0);
@@ -95,10 +112,10 @@ fn run(program: &[u8], verifier: Option<&[u8]>, change: Change, pk: &[u8], sign:
     let result = ctx.verify_tx(&tx, limit);
     let group = cost_trace::measure(&ctx, &tx, &lock, ScriptGroupType::Lock, limit);
     assert_eq!(group.status, "measured", "{:?}", group.unavailable_reason);
-    let accept = matches!(change, Signed | OneOfTwo);
+    let accept = matches!(change, Signed | OneOfTwo | ShakeSigned | FirstAndLast | FirstAndMiddle);
     assert_eq!(result.is_ok(), accept, "{change:?}: {result:?}");
     assert_eq!(group.exit_code == Some(0), accept);
-    let delegated = verifier.is_some() && (accept || matches!(change, InvalidSignature | OtherKeyHash));
+    let delegated = verifier.is_some() && (accept || matches!(change, InvalidSignature | OtherKeyHash | InvalidShakeSignature));
     assert_eq!(group.vms.len(), if delegated { 2 } else { 1 });
     let mut generations = vec![];
     for (i, vm) in group.vms.iter().enumerate() {
@@ -118,7 +135,11 @@ fn signed_lock_replay() {
     use Change::*;
     let built = cellscript::compile_path_with_executable_surface_policy(
         "policy",
-        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
+        cellscript::CompileOptions {
+            target: Some("riscv64-elf".into()),
+            target_profile: Some("ckb".into()),
+            ..Default::default()
+        },
         Some(cellscript::CompileEntryScope::Lock("unlock".into())),
         cellscript::ExecutableSurfacePolicy::DenyFailClosed,
     )
@@ -136,8 +157,14 @@ fn signed_lock_replay() {
         traits::{KeyGen, SerDes, Signer},
     };
     let (public, key) = KG::keygen_with_seeds(&[1; 16], &[2; 16], &[3; 16]);
-    let pk = public.into_bytes();
-    let sign = |digest: &[u8; 32]| key.try_sign(digest, &[], false).unwrap().to_vec();
+    let (middle, middle_key) = KG::keygen_with_seeds(&[4; 16], &[5; 16], &[6; 16]);
+    let (last, last_key) = fips205::slh_dsa_shake_128s::KG::keygen_with_seeds(&[7; 16], &[8; 16], &[9; 16]);
+    let keys = [
+        Key { flag: 98, public: public.into_bytes(), sign: &|d| key.try_sign(d, &[], false).unwrap().to_vec() },
+        Key { flag: 98, public: middle.into_bytes(), sign: &|d| middle_key.try_sign(d, &[], false).unwrap().to_vec() },
+        Key { flag: 110, public: last.into_bytes(), sign: &|d| last_key.try_sign(d, &[], false).unwrap().to_vec() },
+        Key { flag: 110, public: [0x32; 32], sign: &|_| unreachable!("unsigned historical record") },
+    ];
     let mut rows = vec![];
     for (change, exit) in [
         (Signed, 0),
@@ -150,18 +177,24 @@ fn signed_lock_replay() {
         (MissingFirst, 43),
         (Extra, 44),
         (MissingLock, 73),
+        (ShakeSigned, 0),
+        (FirstAndLast, 0),
+        (FirstAndMiddle, 0),
+        (NoRequiredKey, 43),
+        (BelowThreshold, 42),
+        (InvalidShakeSignature, -1),
     ] {
         eprintln!("{change:?} original");
-        let a = run(&original, None, change, &pk, &sign);
+        let a = run(&original, None, change, &keys);
         assert_eq!(a["exit"], exit, "{change:?}");
         eprintln!("reference exit {}", a["exit"]);
         eprintln!("{change:?} translated");
-        let b = run(translated, Some(&original), change, &pk, &sign);
+        let b = run(translated, Some(&original), change, &keys);
         assert_eq!(a["tx_bytes"].as_u64().unwrap() + 37, b["tx_bytes"]);
         assert_ne!(a["signing_digest"], b["signing_digest"]);
         rows.push(json!({"case":change,"upstream":a,"cellscript":b}));
     }
-    let missing = run(translated, Some(&original), NoDelegate, &pk, &sign);
+    let missing = run(translated, Some(&original), NoDelegate, &keys);
     let data = json!({"pairs":rows,"missing_delegate":missing});
     std::fs::write("target/policy.json", serde_json::to_string_pretty(&data).unwrap() + "\n").unwrap();
     let recorded = std::fs::read_to_string("docs/policy.json").unwrap();

@@ -7,3 +7,5 @@ Quantum Resistant Lock Scripts is the work of Cryptape and Nervos Network, inclu
 The test harness imports the pinned compiler's measurement and memory observer code under the [CellScript Core Team MIT notice](licenses/CellScript-MIT). The experiment does not redistribute the upstream contract source or binaries.
 
 The upstream includes Rust FIPS 205, C and hybrid paths, a SPHINCS+ submodule, ckb-c-stdlib and script assembly tooling. A parameter identifier alone does not select an interchangeable deployment.
+
+The disposable CKB integration harness adapts MIT-licensed helpers from the CellScript-Labs [Fiber](https://github.com/CellScript-Labs/cellscript-fiber) and [Spore](https://github.com/CellScript-Labs/cellscript-spore) studies. It retains the programme's [MIT notice](LICENSE).

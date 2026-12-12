@@ -1,6 +1,6 @@
 # Quantum Resistant Lock Scripts in CellScript
 
-**Experimental research.** Ten paired CKB-VM cases exercise a restricted threshold policy with a complete external Rust verifier. Ten earlier cases isolate envelope checks. Do not use these artifacts to control funds.
+**Experimental research.** The signed threshold study covers SHA2-128s and SHAKE-128s, including a mixed two-of-three policy. Four signed spends were confirmed on a pinned local node. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -22,9 +22,9 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
-[Lock policy](policy/src/main.cell) · [Signed comparison](docs/POLICY.md) · [Initial predicate study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
+[Lock policy](policy/src/main.cell) · [Node receipts and replay](docs/SIGNED_NODE.md) · [Signed comparison](docs/POLICY.md) · [Initial predicate study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
-The parent validates the selected envelope then delegates to the complete original Lock. The verifier remains a trusted external dependency. Other parameter sets, larger multisig payloads and the C and hybrid variants remain outside the signed comparison.
+The parent validates the selected envelope then delegates to the complete original Lock. The verifier remains a trusted external dependency. Further parameter sets, payloads above the 65,536-byte Lock field limit and the C and hybrid variants remain outside the signed comparison.
 
 ## Reproduce
 
@@ -37,3 +37,5 @@ rustup toolchain install 1.85.1 --profile minimal --component llvm-tools-preview
 ```
 
 The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.
+
+The default check also replays the saved node spends and rejection controls in CKB-VM. Run `./scripts/node.sh` for fresh signatures and a disposable chain after following the [node setup](docs/SIGNED_NODE.md).

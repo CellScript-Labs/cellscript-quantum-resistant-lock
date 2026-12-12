@@ -2,3 +2,4 @@
 /.deps/
 /src/.cell/
 /policy/.cell/
+/node/target/

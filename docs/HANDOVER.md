@@ -11,3 +11,7 @@
 Bind a fully verified authorization to the exact signed transaction, public-key policy and Script identity. Preserve the witness layout across group assembly and budget verifier memory independently.
 
 This is a design constraint for future ProtocolBundle and Recipe replay. No signed bundle or cross-protocol composition is claimed.
+
+## Signed transactions
+
+Run the [saved and fresh node checks](SIGNED_NODE.md) before a handover. Keep the binary digest, genesis, resolved deployment outputs, code hashes, raw signatures and rejection records together. The code Cells in the saved setup are reconstructed from the exact local builds. A change to either stage changes the signing domain through the resolved inputs or transaction hash. Re-sign with disposable test keys after any such change and retain the old results separately.

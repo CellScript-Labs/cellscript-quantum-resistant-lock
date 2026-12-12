@@ -18,3 +18,6 @@ checkout() {
 mkdir -p .deps
 checkout .deps/cellscript https://github.com/CellScript-Labs/CellScript.git "$(cat compiler.rev)"
 checkout .deps/quantum https://github.com/nervosnetwork/quantum-resistant-lock-script.git "$(cat upstream.rev)"
+if [[ ${1:-} == --node ]]; then
+  checkout .deps/ckb https://github.com/nervosnetwork/ckb.git "$(cat node/ckb.rev)"
+fi

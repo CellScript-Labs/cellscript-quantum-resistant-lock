@@ -14,7 +14,7 @@ See the [unfiled issue candidate and minimal reproducer](https://github.com/Cell
 
 ## Exit compatibility inventory · Medium · Open
 
-Run `./scripts/check.sh` with compiler `1f465296` and the pinned dependencies. Inspect the [paired observations](docs/policy.json) for the [translated entry](policy/src/main.cell). For example, `BadHeader` returns 41 upstream and 5 in the translation. A client using the upstream numeric error table would need a stable way to distinguish these failures. All 10 verdicts agree, but 6 of 8 rejections have different numbers. Distinguish the threshold policy from the SLH-DSA verifier. A shared invalid-signature exit does not describe a failure in the parent.
+Run `./scripts/check.sh` with compiler `1f465296` and the pinned dependencies. Inspect the [paired observations](docs/policy.json) for the [translated entry](policy/src/main.cell). For example, `BadHeader` returns 41 upstream and 5 in the translation. A client using the upstream numeric error table would need a stable way to distinguish these failures. All 16 verdicts agree. Eight of eleven rejections have different numbers. The missing field also produced the same mismatch in the [node run](docs/SIGNED_NODE.md). Distinguish the threshold policy from the SLH-DSA verifier. A shared invalid-signature exit does not describe a failure in the parent.
 
 Rows below are one-based positions in the paired array. Only differing exits are shown. Preserve the observed number and check the failing condition using the trace and the matching artifact before assigning a business meaning. See the [cross-project SDK issue candidate](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/2b8dfef792685256ae507d7c6b1dfc1036c25c5c/docs/ISSUE_EXIT_DIAGNOSTICS.md).
 
@@ -26,3 +26,11 @@ Rows below are one-based positions in the paired array. Only differing exits are
 | 8 | `MissingFirst` | 43 | 5 |
 | 9 | `Extra` | 44 | 5 |
 | 10 | `MissingLock` | 73 | 67 |
+| 14 | `NoRequiredKey` | 43 | 5 |
+| 15 | `BelowThreshold` | 42 | 5 |
+
+## Personalized message and key commitments · High · Open
+
+Run `./scripts/check.sh` on compiler `1f465296` and compare the [transaction stream](node/src/transcript.rs) and [argument binding](node/src/authorization.rs) with the [parent Lock](policy/src/main.cell). The protocol needs `ckb-sphincs+-msg` and `ckb-sphincs+-sct` as BLAKE2b initialization parameters. The pinned source interface cannot supply these personalizations. The parent must retain the external verifier for both commitments as well as signature verification. The unsigned middle key in the mixed group is still covered by the argument hash.
+
+A bounded ordered byte stream with explicit initialization parameters and machine-readable signing context would let tools reproduce these digests. Keep signature verification as a separate guarantee. See the shared [Co-Build issue candidate and minimal vector](https://github.com/CellScript-Labs/cellscript-cobuild/blob/main/docs/ISSUE_SIGNING_DOMAINS.md) and [node measurements](docs/SIGNED_NODE.md).
