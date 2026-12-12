@@ -48,3 +48,11 @@ Local compiler `5ee88b677` removes that projection. Metadata schema 80 requires 
 ## Witness layout and signing coverage · Integration review
 
 With compiler `1f465296` and the [pinned reference](upstream.rev) run `cargo test --locked --test witness` after preparing the project. The [inventory](docs/witness.json) covers 4 application transactions and 12 slots, including 4 extras. The paired layouts, Lock and Type group positions and archived fingerprints pass. The branch-specific [witness policy](docs/WITNESS.md) lists signing and trust boundaries. The tests concern this corpus. Generic read coverage, conflicting writers and the signing order for new combinations still need review. Record any divergence with the exact upstream payload, reader, signing transcript and independent replay before assigning a compiler regression.
+
+## ProtocolBundle witness encoding · High for SDK composition · 2026-12-12
+
+With [the pinned compiler](compiler.rev) at `1f465296`, run `cargo test --locked --test witness committed_witness_layouts -- --exact` after dependency preparation. Inspect `/cellscript/0/tx/witnesses/2` in [the signed receipt](docs/signed.json). Expect the builder to preserve the original 23-byte payload. Slot 2 continues the first Lock group. Both that continuation and the extra at slot 3 are covered by the [protocol's signing procedure](docs/WITNESS.md). A table wrapper changes the signed bytes.
+
+The [SDK signing evidence](https://github.com/CellScript-Labs/CellScript/blob/1f465296582894c0269e890a6fd05c8f9fc1e1b8/crates/cellscript-ckb-adapter/src/protocol_bundle.rs#L1170) requires a canonical `WitnessArgs` at each position. In [the local corpus](docs/witness.json), 0 of 4 application transactions round-trip all slots through that codec. The [test](tests/witness.rs) verifies 6 standard tables, 0 raw empty slots and 6 other payloads outside the table codec. The decoder check measures representation only. The [signed study](docs/SIGNED_NODE.md) checks execution.
+
+The [shared issue candidate](https://github.com/CellScript-Labs/cellscript-cobuild/blob/0575c0b5878ed6d2aad435c703999e1086f2e93c/docs/ISSUE_RAW_WITNESSES.md) proposes explicit encoding and byte ownership before signing. Keep the current checks on standard tables and require every unassigned byte to stay fixed. Do not infer a protocol from a decoding failure.
