@@ -80,3 +80,11 @@ The parent accounts for 10835 additional cycles across five successes. The origi
 ## 0.40 signed replay · b52e7e278 · Verified scope
 
 Run the [signed study](research/mixed-bundle/) with the pinned compiler and SDK. The rotation and return preserve the deployed policy and every signed byte. Both modes reject all six stale commitments. The 15,848-byte group witness remains a raw slot outside the native entry decoder. This result covers completed transactions. It leaves automatic signing and untested compositions open.
+
+## Dual-mode admission · compiler 48f9aa41b
+
+The [paired SDK replay](research/dual-sdk/) checks the same frozen
+transactions against compiled-source and independent admission. Earlier
+driver assumptions must follow the measured entry and receipt pin.
+The new replay checks both complete proof and effect digests and
+preserves the native and external witness boundaries.
