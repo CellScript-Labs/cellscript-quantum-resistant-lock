@@ -1,5 +1,7 @@
 # Quantum Resistant Lock Scripts in CellScript
 
+[Signing checkpoints](research/checkpoint-review/) · Both SDKs reproduced six SLH-DSA requests and the packed transactions after each approval. The two signer orders agreed on the final bytes.
+
 [Signing session v5](research/resolved-session/) · 6 generated SDK reviews matched the signed messages. Both signer orders produced identical transactions.
 
 [Resolved group messages](research/resolved-group/) · Two sets of 6 signer records distinguish absent and present-empty fields and check non-adjacent group coverage.

@@ -1,0 +1,67 @@
+--- a/research/resolved-session/session.rs
++++ b/research/resolved-session/session.rs
+@@ -172,0 +173,2 @@
++        let mut latest = session.checkpoint()?;
++        ensure!(start()?.resume(&latest.bytes, &latest.commitment)?.responses().is_empty());
+@@ -198,0 +201,22 @@
++            let mut changed = response.clone();
++            let RequestTranscript::Lock(scope) = &mut changed.request.transcript else { unreachable!() };
++            scope.updates.swap(0, 1);
++            let before = session.candidate().data();
++            ensure!(session.submit(changed).is_err());
++            let mut invalid = response.clone();
++            *invalid.seal.last_mut().context("empty proof")? ^= 1;
++            ensure!(session.submit(invalid).is_err() && session.candidate().data().as_slice() == before.as_slice());
++            session.submit(response.clone())?;
++            ensure!(session.submit(response.clone()).is_err());
++            let fresh = session.checkpoint()?;
++            ensure!(start()?.resume(&latest.bytes, &fresh.commitment).is_err());
++            ensure!(start()?.resume(&fresh.bytes, &latest.commitment).is_err());
++            let progress = session.progress()?;
++            session = start()?.resume(&fresh.bytes, &fresh.commitment)?;
++            ensure!(session.progress()? == progress && session.checkpoint()? == fresh);
++            ensure!(session.responses().last() == Some(&response));
++            rows.last_mut().unwrap()["checkpoint"] = json!({
++                "candidate":progress.candidate, "writers":progress.writers,
++                "stage":progress.stage, "bytes":fresh.bytes.len()
++            });
++            latest = fresh;
+@@ -211,10 +234,0 @@
+-            let mut changed = response.clone();
+-            let RequestTranscript::Lock(scope) = &mut changed.request.transcript else { unreachable!() };
+-            scope.updates.swap(0, 1);
+-            let before = session.candidate().data();
+-            ensure!(session.submit(changed).is_err());
+-            let mut invalid = response.clone();
+-            *invalid.seal.last_mut().context("empty proof")? ^= 1;
+-            ensure!(session.submit(invalid).is_err() && session.candidate().data().as_slice() == before.as_slice());
+-            session.submit(response.clone())?;
+-            ensure!(session.submit(response.clone()).is_err());
+@@ -223,2 +237,10 @@
+-        let restored: Vec<Response> = serde_json::from_slice(&serde_json::to_vec(&accepted)?)?;
+-        let reversed = start()?.resume(restored.into_iter().rev())?.finish()?;
++        let mut other = start()?;
++        for response in accepted.iter().rev() {
++            other.submit(response.clone())?;
++        }
++        let reverse = other.checkpoint()?;
++        if accepted.len() > 1 {
++            ensure!(latest.commitment != reverse.commitment);
++            ensure!(start()?.resume(&reverse.bytes, &latest.commitment).is_err());
++        }
++        let reversed = start()?.resume(&reverse.bytes, &reverse.commitment)?.finish()?;
+--- a/research/resolved-session/check.mjs
++++ b/research/resolved-session/check.mjs
+@@ -57,0 +58,12 @@
++      const candidate = structuredClone(tx)
++      for (let k=head+1;k<groups.length;k++) {
++        const next = bytes(candidate.witnesses[k])
++        next.fill(0,20,20+next.readUInt32LE(16))
++        candidate.witnesses[k] = '0x'+hex(next)
++      }
++      const rebuilt = review(pack(candidate),inputs,owner,scope.profile)
++      assert.equal(row.checkpoint.candidate,'0x'+rebuilt.packed_hash)
++      assert.deepEqual(rebuilt.digest,audit.digest)
++      assert.deepEqual(row.checkpoint.writers,groups.map((_,k)=>k<=head?'accepted':'ready'))
++      assert.equal(row.checkpoint.stage,head+1===groups.length?'awaiting-final-verification':'partially-authorized')
++      assert.ok(Number.isSafeInteger(row.checkpoint.bytes) && row.checkpoint.bytes>2*policy.seal.minimum)

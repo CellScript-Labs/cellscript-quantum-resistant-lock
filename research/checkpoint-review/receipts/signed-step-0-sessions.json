@@ -1,0 +1,1928 @@
+[
+  {
+    "bundle": "d2bace6120370e814daacd7fcb16951392ad6adc273aefc6a4e83ca5df3e5109",
+    "checkpoint": {
+      "bytes": 31948,
+      "candidate": "0x4b8b16add3469f84c703ba60cb2c2c72d8b3cfdbd60d496b0fb176868006c130",
+      "stage": "partially-authorized",
+      "writers": [
+        "accepted",
+        "ready"
+      ]
+    },
+    "mode": "developer",
+    "package": "policy",
+    "policy": {
+      "after": [],
+      "executable": [
+        218,
+        247,
+        130,
+        214,
+        6,
+        46,
+        191,
+        13,
+        99,
+        163,
+        118,
+        129,
+        195,
+        153,
+        216,
+        15,
+        228,
+        10,
+        228,
+        181,
+        174,
+        198,
+        30,
+        146,
+        163,
+        117,
+        131,
+        231,
+        103,
+        242,
+        98,
+        103
+      ],
+      "interface": [
+        85,
+        204,
+        174,
+        42,
+        168,
+        240,
+        195,
+        197,
+        76,
+        165,
+        183,
+        226,
+        110,
+        169,
+        203,
+        195,
+        117,
+        103,
+        163,
+        232,
+        194,
+        71,
+        247,
+        144,
+        222,
+        69,
+        180,
+        26,
+        98,
+        27,
+        23,
+        224
+      ],
+      "owner": [
+        148,
+        102,
+        219,
+        214,
+        135,
+        15,
+        200,
+        108,
+        227,
+        26,
+        168,
+        158,
+        148,
+        225,
+        33,
+        29,
+        196,
+        114,
+        61,
+        33,
+        206,
+        31,
+        113,
+        147,
+        136,
+        95,
+        67,
+        103,
+        175,
+        228,
+        7,
+        152
+      ],
+      "policy": [
+        171,
+        59,
+        12,
+        251,
+        109,
+        127,
+        239,
+        24,
+        38,
+        13,
+        80,
+        182,
+        223,
+        36,
+        218,
+        101,
+        151,
+        158,
+        49,
+        131,
+        22,
+        229,
+        178,
+        33,
+        61,
+        67,
+        145,
+        232,
+        7,
+        228,
+        109,
+        70
+      ],
+      "replay_context": [
+        177,
+        48,
+        140,
+        89,
+        21,
+        219,
+        26,
+        226,
+        237,
+        21,
+        17,
+        248,
+        61,
+        175,
+        149,
+        34,
+        75,
+        189,
+        239,
+        17,
+        226,
+        38,
+        215,
+        5,
+        75,
+        87,
+        32,
+        185,
+        239,
+        238,
+        144,
+        213
+      ],
+      "seal": {
+        "maximum": 15815,
+        "minimum": 15815,
+        "offset": 0,
+        "placeholder": 15815,
+        "slot": 0
+      },
+      "transcript": {
+        "kind": "lock",
+        "value": {
+          "lock_hash": [
+            171,
+            59,
+            12,
+            251,
+            109,
+            127,
+            239,
+            24,
+            38,
+            13,
+            80,
+            182,
+            223,
+            36,
+            218,
+            101,
+            151,
+            158,
+            49,
+            131,
+            22,
+            229,
+            178,
+            33,
+            61,
+            67,
+            145,
+            232,
+            7,
+            228,
+            109,
+            70
+          ],
+          "profile": {
+            "kind": "resolved-group",
+            "personalization": [
+              99,
+              107,
+              98,
+              45,
+              115,
+              112,
+              104,
+              105,
+              110,
+              99,
+              115,
+              43,
+              45,
+              109,
+              115,
+              103
+            ]
+          }
+        }
+      },
+      "verifier": [
+        66,
+        124,
+        97,
+        147,
+        191,
+        39,
+        228,
+        30,
+        171,
+        46,
+        106,
+        216,
+        247,
+        191,
+        17,
+        125,
+        132,
+        211,
+        16,
+        194,
+        178,
+        210,
+        111,
+        141,
+        224,
+        82,
+        126,
+        64,
+        20,
+        86,
+        37,
+        77
+      ]
+    },
+    "request": {
+      "descriptor": "ec2b10def679e3a58c6579d5e2a2006a8365e1da833035af4cc95e0f8a5eb198",
+      "message": {
+        "digest": [
+          69,
+          55,
+          80,
+          251,
+          140,
+          60,
+          246,
+          5,
+          178,
+          78,
+          141,
+          47,
+          211,
+          142,
+          232,
+          52,
+          52,
+          147,
+          231,
+          100,
+          141,
+          21,
+          254,
+          247,
+          20,
+          65,
+          122,
+          35,
+          81,
+          135,
+          139,
+          176
+        ],
+        "kind": "blake2b256"
+      },
+      "predecessors": [],
+      "session": "e731374be29a95f192d6db77aa7b5bbbb031b06171ffb4af6e9d211c7be2acd9",
+      "transcript": {
+        "kind": "lock",
+        "value": {
+          "absent_group_slots": [],
+          "group_inputs": [
+            0,
+            2
+          ],
+          "inputs": [
+            {
+              "data_hash": "1573f40389085271b0ec6448b1e8b0774edb6ff728e4e211edff21c1f07cae3a",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b05000000",
+              "output_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228"
+            },
+            {
+              "data_hash": "dcd5ad615babd48633db6219234d628fe4a978fbe940e03cbdcfcce9ae623142",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b06000000",
+              "output_hash": "07d41a6ca2792b1a350f9a26ad43f519b690ef14e6efae351e0533e54dd09881"
+            },
+            {
+              "data_hash": "7f2bc2c3237403b83ced59413c96a2395bc6007646a4010a41846975eedf128d",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b07000000",
+              "output_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228"
+            }
+          ],
+          "lock_hash": "ab3b0cfb6d7fef18260d50b6df24da65979e318316e5b2213d4391e807e46d46",
+          "omitted_slots": [
+            1
+          ],
+          "profile": {
+            "kind": "resolved-group",
+            "personalization": [
+              99,
+              107,
+              98,
+              45,
+              115,
+              112,
+              104,
+              105,
+              110,
+              99,
+              115,
+              43,
+              45,
+              109,
+              115,
+              103
+            ]
+          },
+          "updates": [
+            {
+              "bytes": 32,
+              "frame": "none",
+              "payload_hash": "77c1bc1eec2a5831543d17675115978593bc9512c622c2907a70709937b60798",
+              "source": {
+                "kind": "transaction-hash"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228",
+              "source": {
+                "index": 0,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 3,
+              "frame": "u32-le",
+              "payload_hash": "1573f40389085271b0ec6448b1e8b0774edb6ff728e4e211edff21c1f07cae3a",
+              "source": {
+                "index": 0,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "07d41a6ca2792b1a350f9a26ad43f519b690ef14e6efae351e0533e54dd09881",
+              "source": {
+                "index": 1,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 4,
+              "frame": "u32-le",
+              "payload_hash": "dcd5ad615babd48633db6219234d628fe4a978fbe940e03cbdcfcce9ae623142",
+              "source": {
+                "index": 1,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228",
+              "source": {
+                "index": 2,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 5,
+              "frame": "u32-le",
+              "payload_hash": "7f2bc2c3237403b83ced59413c96a2395bc6007646a4010a41846975eedf128d",
+              "source": {
+                "index": 2,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 9,
+              "frame": "u32-le",
+              "payload_hash": "5c2ba594d57ceb4d367b51c9be2d55672a96b727d3bdb37118960b7fb6de44f7",
+              "source": {
+                "kind": "input-type",
+                "slot": 0
+              }
+            },
+            {
+              "bytes": 4,
+              "frame": "u32-le",
+              "payload_hash": "a459a62f8c017cc4c4835f515d0fb22eac15ac3875bf2c4197287a13f43114c0",
+              "source": {
+                "kind": "output-type",
+                "slot": 0
+              }
+            },
+            {
+              "bytes": 23,
+              "frame": "u32-le",
+              "payload_hash": "8896978fdcccf4690bba34aafe316db2ca2415f23106b29e42f20ed63daedd80",
+              "source": {
+                "kind": "group-witness",
+                "slot": 2
+              }
+            },
+            {
+              "bytes": 15,
+              "frame": "u32-le",
+              "payload_hash": "285ec34752c792bc404ce33d2cb0a6a7ae2bba09936ce0d710dd6756d24e1633",
+              "source": {
+                "kind": "extra",
+                "slot": 3
+              }
+            }
+          ],
+          "witness_count": 4
+        }
+      },
+      "writer": 0
+    },
+    "step": 0,
+    "transaction": "0x7fcf06d23b751f884c895d809a9c110c6b01155cdccc12045a952bf494bf933f"
+  },
+  {
+    "bundle": "d2bace6120370e814daacd7fcb16951392ad6adc273aefc6a4e83ca5df3e5109",
+    "checkpoint": {
+      "bytes": 47834,
+      "candidate": "0x9a96198691da9480e9718af2fbf043f153c901ec2a3db91ee9c522ed6176ce0a",
+      "stage": "awaiting-final-verification",
+      "writers": [
+        "accepted",
+        "accepted"
+      ]
+    },
+    "mode": "developer",
+    "package": "policy",
+    "policy": {
+      "after": [],
+      "executable": [
+        218,
+        247,
+        130,
+        214,
+        6,
+        46,
+        191,
+        13,
+        99,
+        163,
+        118,
+        129,
+        195,
+        153,
+        216,
+        15,
+        228,
+        10,
+        228,
+        181,
+        174,
+        198,
+        30,
+        146,
+        163,
+        117,
+        131,
+        231,
+        103,
+        242,
+        98,
+        103
+      ],
+      "interface": [
+        85,
+        204,
+        174,
+        42,
+        168,
+        240,
+        195,
+        197,
+        76,
+        165,
+        183,
+        226,
+        110,
+        169,
+        203,
+        195,
+        117,
+        103,
+        163,
+        232,
+        194,
+        71,
+        247,
+        144,
+        222,
+        69,
+        180,
+        26,
+        98,
+        27,
+        23,
+        224
+      ],
+      "owner": [
+        247,
+        135,
+        163,
+        194,
+        174,
+        43,
+        96,
+        140,
+        235,
+        160,
+        136,
+        199,
+        209,
+        155,
+        29,
+        253,
+        220,
+        250,
+        12,
+        132,
+        11,
+        181,
+        118,
+        101,
+        141,
+        56,
+        12,
+        131,
+        171,
+        199,
+        135,
+        107
+      ],
+      "policy": [
+        226,
+        8,
+        116,
+        241,
+        56,
+        216,
+        66,
+        234,
+        10,
+        140,
+        175,
+        29,
+        73,
+        175,
+        199,
+        14,
+        80,
+        134,
+        87,
+        42,
+        35,
+        72,
+        108,
+        236,
+        51,
+        120,
+        149,
+        30,
+        217,
+        9,
+        139,
+        44
+      ],
+      "replay_context": [
+        177,
+        48,
+        140,
+        89,
+        21,
+        219,
+        26,
+        226,
+        237,
+        21,
+        17,
+        248,
+        61,
+        175,
+        149,
+        34,
+        75,
+        189,
+        239,
+        17,
+        226,
+        38,
+        215,
+        5,
+        75,
+        87,
+        32,
+        185,
+        239,
+        238,
+        144,
+        213
+      ],
+      "seal": {
+        "maximum": 7893,
+        "minimum": 7893,
+        "offset": 0,
+        "placeholder": 7893,
+        "slot": 1
+      },
+      "transcript": {
+        "kind": "lock",
+        "value": {
+          "lock_hash": [
+            226,
+            8,
+            116,
+            241,
+            56,
+            216,
+            66,
+            234,
+            10,
+            140,
+            175,
+            29,
+            73,
+            175,
+            199,
+            14,
+            80,
+            134,
+            87,
+            42,
+            35,
+            72,
+            108,
+            236,
+            51,
+            120,
+            149,
+            30,
+            217,
+            9,
+            139,
+            44
+          ],
+          "profile": {
+            "kind": "resolved-group",
+            "personalization": [
+              99,
+              107,
+              98,
+              45,
+              115,
+              112,
+              104,
+              105,
+              110,
+              99,
+              115,
+              43,
+              45,
+              109,
+              115,
+              103
+            ]
+          }
+        }
+      },
+      "verifier": [
+        66,
+        124,
+        97,
+        147,
+        191,
+        39,
+        228,
+        30,
+        171,
+        46,
+        106,
+        216,
+        247,
+        191,
+        17,
+        125,
+        132,
+        211,
+        16,
+        194,
+        178,
+        210,
+        111,
+        141,
+        224,
+        82,
+        126,
+        64,
+        20,
+        86,
+        37,
+        77
+      ]
+    },
+    "request": {
+      "descriptor": "a5143305995f27b94bb9b7c7a4cee8fe1048d1310c4515b7fbe1aac7e8df0d3c",
+      "message": {
+        "digest": [
+          136,
+          145,
+          50,
+          171,
+          196,
+          50,
+          142,
+          213,
+          242,
+          143,
+          30,
+          220,
+          63,
+          143,
+          71,
+          52,
+          134,
+          67,
+          146,
+          83,
+          186,
+          243,
+          210,
+          177,
+          149,
+          131,
+          66,
+          133,
+          129,
+          187,
+          24,
+          96
+        ],
+        "kind": "blake2b256"
+      },
+      "predecessors": [],
+      "session": "e731374be29a95f192d6db77aa7b5bbbb031b06171ffb4af6e9d211c7be2acd9",
+      "transcript": {
+        "kind": "lock",
+        "value": {
+          "absent_group_slots": [],
+          "group_inputs": [
+            1
+          ],
+          "inputs": [
+            {
+              "data_hash": "1573f40389085271b0ec6448b1e8b0774edb6ff728e4e211edff21c1f07cae3a",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b05000000",
+              "output_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228"
+            },
+            {
+              "data_hash": "dcd5ad615babd48633db6219234d628fe4a978fbe940e03cbdcfcce9ae623142",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b06000000",
+              "output_hash": "07d41a6ca2792b1a350f9a26ad43f519b690ef14e6efae351e0533e54dd09881"
+            },
+            {
+              "data_hash": "7f2bc2c3237403b83ced59413c96a2395bc6007646a4010a41846975eedf128d",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b07000000",
+              "output_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228"
+            }
+          ],
+          "lock_hash": "e20874f138d842ea0a8caf1d49afc70e5086572a23486cec3378951ed9098b2c",
+          "omitted_slots": [
+            0,
+            2
+          ],
+          "profile": {
+            "kind": "resolved-group",
+            "personalization": [
+              99,
+              107,
+              98,
+              45,
+              115,
+              112,
+              104,
+              105,
+              110,
+              99,
+              115,
+              43,
+              45,
+              109,
+              115,
+              103
+            ]
+          },
+          "updates": [
+            {
+              "bytes": 32,
+              "frame": "none",
+              "payload_hash": "77c1bc1eec2a5831543d17675115978593bc9512c622c2907a70709937b60798",
+              "source": {
+                "kind": "transaction-hash"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228",
+              "source": {
+                "index": 0,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 3,
+              "frame": "u32-le",
+              "payload_hash": "1573f40389085271b0ec6448b1e8b0774edb6ff728e4e211edff21c1f07cae3a",
+              "source": {
+                "index": 0,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "07d41a6ca2792b1a350f9a26ad43f519b690ef14e6efae351e0533e54dd09881",
+              "source": {
+                "index": 1,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 4,
+              "frame": "u32-le",
+              "payload_hash": "dcd5ad615babd48633db6219234d628fe4a978fbe940e03cbdcfcce9ae623142",
+              "source": {
+                "index": 1,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228",
+              "source": {
+                "index": 2,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 5,
+              "frame": "u32-le",
+              "payload_hash": "7f2bc2c3237403b83ced59413c96a2395bc6007646a4010a41846975eedf128d",
+              "source": {
+                "index": 2,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 9,
+              "frame": "u32-le",
+              "payload_hash": "5c2ba594d57ceb4d367b51c9be2d55672a96b727d3bdb37118960b7fb6de44f7",
+              "source": {
+                "kind": "input-type",
+                "slot": 1
+              }
+            },
+            {
+              "bytes": 4,
+              "frame": "u32-le",
+              "payload_hash": "a459a62f8c017cc4c4835f515d0fb22eac15ac3875bf2c4197287a13f43114c0",
+              "source": {
+                "kind": "output-type",
+                "slot": 1
+              }
+            },
+            {
+              "bytes": 15,
+              "frame": "u32-le",
+              "payload_hash": "285ec34752c792bc404ce33d2cb0a6a7ae2bba09936ce0d710dd6756d24e1633",
+              "source": {
+                "kind": "extra",
+                "slot": 3
+              }
+            }
+          ],
+          "witness_count": 4
+        }
+      },
+      "writer": 1
+    },
+    "step": 0,
+    "transaction": "0x7fcf06d23b751f884c895d809a9c110c6b01155cdccc12045a952bf494bf933f"
+  },
+  {
+    "bundle": "c48b8cdf9a5c696dcd31424691944a9eff51c3e3eabd03816ab5e9f7319ad058",
+    "checkpoint": {
+      "bytes": 31948,
+      "candidate": "0x4b8b16add3469f84c703ba60cb2c2c72d8b3cfdbd60d496b0fb176868006c130",
+      "stage": "partially-authorized",
+      "writers": [
+        "accepted",
+        "ready"
+      ]
+    },
+    "mode": "architect",
+    "package": "policy",
+    "policy": {
+      "after": [],
+      "executable": [
+        218,
+        247,
+        130,
+        214,
+        6,
+        46,
+        191,
+        13,
+        99,
+        163,
+        118,
+        129,
+        195,
+        153,
+        216,
+        15,
+        228,
+        10,
+        228,
+        181,
+        174,
+        198,
+        30,
+        146,
+        163,
+        117,
+        131,
+        231,
+        103,
+        242,
+        98,
+        103
+      ],
+      "interface": [
+        85,
+        204,
+        174,
+        42,
+        168,
+        240,
+        195,
+        197,
+        76,
+        165,
+        183,
+        226,
+        110,
+        169,
+        203,
+        195,
+        117,
+        103,
+        163,
+        232,
+        194,
+        71,
+        247,
+        144,
+        222,
+        69,
+        180,
+        26,
+        98,
+        27,
+        23,
+        224
+      ],
+      "owner": [
+        148,
+        102,
+        219,
+        214,
+        135,
+        15,
+        200,
+        108,
+        227,
+        26,
+        168,
+        158,
+        148,
+        225,
+        33,
+        29,
+        196,
+        114,
+        61,
+        33,
+        206,
+        31,
+        113,
+        147,
+        136,
+        95,
+        67,
+        103,
+        175,
+        228,
+        7,
+        152
+      ],
+      "policy": [
+        171,
+        59,
+        12,
+        251,
+        109,
+        127,
+        239,
+        24,
+        38,
+        13,
+        80,
+        182,
+        223,
+        36,
+        218,
+        101,
+        151,
+        158,
+        49,
+        131,
+        22,
+        229,
+        178,
+        33,
+        61,
+        67,
+        145,
+        232,
+        7,
+        228,
+        109,
+        70
+      ],
+      "replay_context": [
+        177,
+        48,
+        140,
+        89,
+        21,
+        219,
+        26,
+        226,
+        237,
+        21,
+        17,
+        248,
+        61,
+        175,
+        149,
+        34,
+        75,
+        189,
+        239,
+        17,
+        226,
+        38,
+        215,
+        5,
+        75,
+        87,
+        32,
+        185,
+        239,
+        238,
+        144,
+        213
+      ],
+      "seal": {
+        "maximum": 15815,
+        "minimum": 15815,
+        "offset": 0,
+        "placeholder": 15815,
+        "slot": 0
+      },
+      "transcript": {
+        "kind": "lock",
+        "value": {
+          "lock_hash": [
+            171,
+            59,
+            12,
+            251,
+            109,
+            127,
+            239,
+            24,
+            38,
+            13,
+            80,
+            182,
+            223,
+            36,
+            218,
+            101,
+            151,
+            158,
+            49,
+            131,
+            22,
+            229,
+            178,
+            33,
+            61,
+            67,
+            145,
+            232,
+            7,
+            228,
+            109,
+            70
+          ],
+          "profile": {
+            "kind": "resolved-group",
+            "personalization": [
+              99,
+              107,
+              98,
+              45,
+              115,
+              112,
+              104,
+              105,
+              110,
+              99,
+              115,
+              43,
+              45,
+              109,
+              115,
+              103
+            ]
+          }
+        }
+      },
+      "verifier": [
+        66,
+        124,
+        97,
+        147,
+        191,
+        39,
+        228,
+        30,
+        171,
+        46,
+        106,
+        216,
+        247,
+        191,
+        17,
+        125,
+        132,
+        211,
+        16,
+        194,
+        178,
+        210,
+        111,
+        141,
+        224,
+        82,
+        126,
+        64,
+        20,
+        86,
+        37,
+        77
+      ]
+    },
+    "request": {
+      "descriptor": "ec2b10def679e3a58c6579d5e2a2006a8365e1da833035af4cc95e0f8a5eb198",
+      "message": {
+        "digest": [
+          69,
+          55,
+          80,
+          251,
+          140,
+          60,
+          246,
+          5,
+          178,
+          78,
+          141,
+          47,
+          211,
+          142,
+          232,
+          52,
+          52,
+          147,
+          231,
+          100,
+          141,
+          21,
+          254,
+          247,
+          20,
+          65,
+          122,
+          35,
+          81,
+          135,
+          139,
+          176
+        ],
+        "kind": "blake2b256"
+      },
+      "predecessors": [],
+      "session": "992b2bb726f1c14b283bf86edc2066058051ce09cf88a3e2544dfc0c14eebb79",
+      "transcript": {
+        "kind": "lock",
+        "value": {
+          "absent_group_slots": [],
+          "group_inputs": [
+            0,
+            2
+          ],
+          "inputs": [
+            {
+              "data_hash": "1573f40389085271b0ec6448b1e8b0774edb6ff728e4e211edff21c1f07cae3a",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b05000000",
+              "output_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228"
+            },
+            {
+              "data_hash": "dcd5ad615babd48633db6219234d628fe4a978fbe940e03cbdcfcce9ae623142",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b06000000",
+              "output_hash": "07d41a6ca2792b1a350f9a26ad43f519b690ef14e6efae351e0533e54dd09881"
+            },
+            {
+              "data_hash": "7f2bc2c3237403b83ced59413c96a2395bc6007646a4010a41846975eedf128d",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b07000000",
+              "output_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228"
+            }
+          ],
+          "lock_hash": "ab3b0cfb6d7fef18260d50b6df24da65979e318316e5b2213d4391e807e46d46",
+          "omitted_slots": [
+            1
+          ],
+          "profile": {
+            "kind": "resolved-group",
+            "personalization": [
+              99,
+              107,
+              98,
+              45,
+              115,
+              112,
+              104,
+              105,
+              110,
+              99,
+              115,
+              43,
+              45,
+              109,
+              115,
+              103
+            ]
+          },
+          "updates": [
+            {
+              "bytes": 32,
+              "frame": "none",
+              "payload_hash": "77c1bc1eec2a5831543d17675115978593bc9512c622c2907a70709937b60798",
+              "source": {
+                "kind": "transaction-hash"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228",
+              "source": {
+                "index": 0,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 3,
+              "frame": "u32-le",
+              "payload_hash": "1573f40389085271b0ec6448b1e8b0774edb6ff728e4e211edff21c1f07cae3a",
+              "source": {
+                "index": 0,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "07d41a6ca2792b1a350f9a26ad43f519b690ef14e6efae351e0533e54dd09881",
+              "source": {
+                "index": 1,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 4,
+              "frame": "u32-le",
+              "payload_hash": "dcd5ad615babd48633db6219234d628fe4a978fbe940e03cbdcfcce9ae623142",
+              "source": {
+                "index": 1,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228",
+              "source": {
+                "index": 2,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 5,
+              "frame": "u32-le",
+              "payload_hash": "7f2bc2c3237403b83ced59413c96a2395bc6007646a4010a41846975eedf128d",
+              "source": {
+                "index": 2,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 9,
+              "frame": "u32-le",
+              "payload_hash": "5c2ba594d57ceb4d367b51c9be2d55672a96b727d3bdb37118960b7fb6de44f7",
+              "source": {
+                "kind": "input-type",
+                "slot": 0
+              }
+            },
+            {
+              "bytes": 4,
+              "frame": "u32-le",
+              "payload_hash": "a459a62f8c017cc4c4835f515d0fb22eac15ac3875bf2c4197287a13f43114c0",
+              "source": {
+                "kind": "output-type",
+                "slot": 0
+              }
+            },
+            {
+              "bytes": 23,
+              "frame": "u32-le",
+              "payload_hash": "8896978fdcccf4690bba34aafe316db2ca2415f23106b29e42f20ed63daedd80",
+              "source": {
+                "kind": "group-witness",
+                "slot": 2
+              }
+            },
+            {
+              "bytes": 15,
+              "frame": "u32-le",
+              "payload_hash": "285ec34752c792bc404ce33d2cb0a6a7ae2bba09936ce0d710dd6756d24e1633",
+              "source": {
+                "kind": "extra",
+                "slot": 3
+              }
+            }
+          ],
+          "witness_count": 4
+        }
+      },
+      "writer": 0
+    },
+    "step": 0,
+    "transaction": "0x7fcf06d23b751f884c895d809a9c110c6b01155cdccc12045a952bf494bf933f"
+  },
+  {
+    "bundle": "c48b8cdf9a5c696dcd31424691944a9eff51c3e3eabd03816ab5e9f7319ad058",
+    "checkpoint": {
+      "bytes": 47834,
+      "candidate": "0x9a96198691da9480e9718af2fbf043f153c901ec2a3db91ee9c522ed6176ce0a",
+      "stage": "awaiting-final-verification",
+      "writers": [
+        "accepted",
+        "accepted"
+      ]
+    },
+    "mode": "architect",
+    "package": "policy",
+    "policy": {
+      "after": [],
+      "executable": [
+        218,
+        247,
+        130,
+        214,
+        6,
+        46,
+        191,
+        13,
+        99,
+        163,
+        118,
+        129,
+        195,
+        153,
+        216,
+        15,
+        228,
+        10,
+        228,
+        181,
+        174,
+        198,
+        30,
+        146,
+        163,
+        117,
+        131,
+        231,
+        103,
+        242,
+        98,
+        103
+      ],
+      "interface": [
+        85,
+        204,
+        174,
+        42,
+        168,
+        240,
+        195,
+        197,
+        76,
+        165,
+        183,
+        226,
+        110,
+        169,
+        203,
+        195,
+        117,
+        103,
+        163,
+        232,
+        194,
+        71,
+        247,
+        144,
+        222,
+        69,
+        180,
+        26,
+        98,
+        27,
+        23,
+        224
+      ],
+      "owner": [
+        247,
+        135,
+        163,
+        194,
+        174,
+        43,
+        96,
+        140,
+        235,
+        160,
+        136,
+        199,
+        209,
+        155,
+        29,
+        253,
+        220,
+        250,
+        12,
+        132,
+        11,
+        181,
+        118,
+        101,
+        141,
+        56,
+        12,
+        131,
+        171,
+        199,
+        135,
+        107
+      ],
+      "policy": [
+        226,
+        8,
+        116,
+        241,
+        56,
+        216,
+        66,
+        234,
+        10,
+        140,
+        175,
+        29,
+        73,
+        175,
+        199,
+        14,
+        80,
+        134,
+        87,
+        42,
+        35,
+        72,
+        108,
+        236,
+        51,
+        120,
+        149,
+        30,
+        217,
+        9,
+        139,
+        44
+      ],
+      "replay_context": [
+        177,
+        48,
+        140,
+        89,
+        21,
+        219,
+        26,
+        226,
+        237,
+        21,
+        17,
+        248,
+        61,
+        175,
+        149,
+        34,
+        75,
+        189,
+        239,
+        17,
+        226,
+        38,
+        215,
+        5,
+        75,
+        87,
+        32,
+        185,
+        239,
+        238,
+        144,
+        213
+      ],
+      "seal": {
+        "maximum": 7893,
+        "minimum": 7893,
+        "offset": 0,
+        "placeholder": 7893,
+        "slot": 1
+      },
+      "transcript": {
+        "kind": "lock",
+        "value": {
+          "lock_hash": [
+            226,
+            8,
+            116,
+            241,
+            56,
+            216,
+            66,
+            234,
+            10,
+            140,
+            175,
+            29,
+            73,
+            175,
+            199,
+            14,
+            80,
+            134,
+            87,
+            42,
+            35,
+            72,
+            108,
+            236,
+            51,
+            120,
+            149,
+            30,
+            217,
+            9,
+            139,
+            44
+          ],
+          "profile": {
+            "kind": "resolved-group",
+            "personalization": [
+              99,
+              107,
+              98,
+              45,
+              115,
+              112,
+              104,
+              105,
+              110,
+              99,
+              115,
+              43,
+              45,
+              109,
+              115,
+              103
+            ]
+          }
+        }
+      },
+      "verifier": [
+        66,
+        124,
+        97,
+        147,
+        191,
+        39,
+        228,
+        30,
+        171,
+        46,
+        106,
+        216,
+        247,
+        191,
+        17,
+        125,
+        132,
+        211,
+        16,
+        194,
+        178,
+        210,
+        111,
+        141,
+        224,
+        82,
+        126,
+        64,
+        20,
+        86,
+        37,
+        77
+      ]
+    },
+    "request": {
+      "descriptor": "a5143305995f27b94bb9b7c7a4cee8fe1048d1310c4515b7fbe1aac7e8df0d3c",
+      "message": {
+        "digest": [
+          136,
+          145,
+          50,
+          171,
+          196,
+          50,
+          142,
+          213,
+          242,
+          143,
+          30,
+          220,
+          63,
+          143,
+          71,
+          52,
+          134,
+          67,
+          146,
+          83,
+          186,
+          243,
+          210,
+          177,
+          149,
+          131,
+          66,
+          133,
+          129,
+          187,
+          24,
+          96
+        ],
+        "kind": "blake2b256"
+      },
+      "predecessors": [],
+      "session": "992b2bb726f1c14b283bf86edc2066058051ce09cf88a3e2544dfc0c14eebb79",
+      "transcript": {
+        "kind": "lock",
+        "value": {
+          "absent_group_slots": [],
+          "group_inputs": [
+            1
+          ],
+          "inputs": [
+            {
+              "data_hash": "1573f40389085271b0ec6448b1e8b0774edb6ff728e4e211edff21c1f07cae3a",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b05000000",
+              "output_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228"
+            },
+            {
+              "data_hash": "dcd5ad615babd48633db6219234d628fe4a978fbe940e03cbdcfcce9ae623142",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b06000000",
+              "output_hash": "07d41a6ca2792b1a350f9a26ad43f519b690ef14e6efae351e0533e54dd09881"
+            },
+            {
+              "data_hash": "7f2bc2c3237403b83ced59413c96a2395bc6007646a4010a41846975eedf128d",
+              "out_point": "943a53b32c71531307cfa6ebc8d2d8280e88954afe96dc234131e6fdd3b7cc6b07000000",
+              "output_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228"
+            }
+          ],
+          "lock_hash": "e20874f138d842ea0a8caf1d49afc70e5086572a23486cec3378951ed9098b2c",
+          "omitted_slots": [
+            0,
+            2
+          ],
+          "profile": {
+            "kind": "resolved-group",
+            "personalization": [
+              99,
+              107,
+              98,
+              45,
+              115,
+              112,
+              104,
+              105,
+              110,
+              99,
+              115,
+              43,
+              45,
+              109,
+              115,
+              103
+            ]
+          },
+          "updates": [
+            {
+              "bytes": 32,
+              "frame": "none",
+              "payload_hash": "77c1bc1eec2a5831543d17675115978593bc9512c622c2907a70709937b60798",
+              "source": {
+                "kind": "transaction-hash"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228",
+              "source": {
+                "index": 0,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 3,
+              "frame": "u32-le",
+              "payload_hash": "1573f40389085271b0ec6448b1e8b0774edb6ff728e4e211edff21c1f07cae3a",
+              "source": {
+                "index": 0,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "07d41a6ca2792b1a350f9a26ad43f519b690ef14e6efae351e0533e54dd09881",
+              "source": {
+                "index": 1,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 4,
+              "frame": "u32-le",
+              "payload_hash": "dcd5ad615babd48633db6219234d628fe4a978fbe940e03cbdcfcce9ae623142",
+              "source": {
+                "index": 1,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 109,
+              "frame": "none",
+              "payload_hash": "51019def59b8643a152487c7a79c00a5a88c1400a8b7d48227a9e8a37e8fe228",
+              "source": {
+                "index": 2,
+                "kind": "resolved-cell"
+              }
+            },
+            {
+              "bytes": 5,
+              "frame": "u32-le",
+              "payload_hash": "7f2bc2c3237403b83ced59413c96a2395bc6007646a4010a41846975eedf128d",
+              "source": {
+                "index": 2,
+                "kind": "input-data"
+              }
+            },
+            {
+              "bytes": 9,
+              "frame": "u32-le",
+              "payload_hash": "5c2ba594d57ceb4d367b51c9be2d55672a96b727d3bdb37118960b7fb6de44f7",
+              "source": {
+                "kind": "input-type",
+                "slot": 1
+              }
+            },
+            {
+              "bytes": 4,
+              "frame": "u32-le",
+              "payload_hash": "a459a62f8c017cc4c4835f515d0fb22eac15ac3875bf2c4197287a13f43114c0",
+              "source": {
+                "kind": "output-type",
+                "slot": 1
+              }
+            },
+            {
+              "bytes": 15,
+              "frame": "u32-le",
+              "payload_hash": "285ec34752c792bc404ce33d2cb0a6a7ae2bba09936ce0d710dd6756d24e1633",
+              "source": {
+                "kind": "extra",
+                "slot": 3
+              }
+            }
+          ],
+          "witness_count": 4
+        }
+      },
+      "writer": 1
+    },
+    "step": 0,
+    "transaction": "0x7fcf06d23b751f884c895d809a9c110c6b01155cdccc12045a952bf494bf933f"
+  }
+]
