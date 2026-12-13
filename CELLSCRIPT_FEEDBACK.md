@@ -88,3 +88,18 @@ transactions against compiled-source and independent admission. Earlier
 driver assumptions must follow the measured entry and receipt pin.
 The new replay checks both complete proof and effect digests and
 preserves the native and external witness boundaries.
+
+### Resolved group type fields require two lengths (P1)
+
+At 836d0300d the general resolved-input review could cover the raw
+transaction, all observed Cells and extras. It could not express the
+first witness's packed type fields followed by non-adjacent group
+continuations. Replace a present empty output type with an absent
+one. A payload-only review would report equality. The original
+verifier hashes a different message.
+
+[The paired replay](research/resolved-group/) at 7c593a89b checks the
+packed type fields with independent little-endian lengths and the exact
+Lock group. Every signer digest matches on both deployments of each
+family. Keep seal verification and code identity in the application
+and deployed verifier.

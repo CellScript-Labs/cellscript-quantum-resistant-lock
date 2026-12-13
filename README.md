@@ -1,5 +1,7 @@
 # Quantum Resistant Lock Scripts in CellScript
 
+[Resolved group messages](research/resolved-group/) · Two sets of 6 signer records distinguish absent and present-empty fields and check non-adjacent group coverage.
+
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
 
 **[Frozen signature groups](research/mixed-bundle/)** · Both ProtocolBundle modes reproduce two signed transactions, including a 15,848-byte first witness. The original verifier remains responsible for signatures.
