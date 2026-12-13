@@ -103,3 +103,17 @@ packed type fields with independent little-endian lengths and the exact
 Lock group. Every signer digest matches on both deployments of each
 family. Keep seal verification and code identity in the application
 and deployed verifier.
+
+## P2 · Resolved Lock review in a generated wallet
+
+At CellScript `b833c00f7`, generate a TypeScript builder and try to
+reconstruct a signing digest from a packed transaction and its resolved
+inputs for SLH-DSA. The packed-span API lacks previous outputs
+and the external Lock's witness normalization. Applications had to
+duplicate the update order to reproduce the reference digest.
+
+At `758b09883`, run the [wallet replay](research/wallet-coverage/).
+The generated `reviewResolvedLockMessage` accepts authenticated input
+records and an explicit profile. 6 Lock profiles from 4 transactions matched. All 18 controlled changes to the head seal, input data or OutPoint produced the expected results in each mode.
+Keep the independent Rust comparisons when changing serialization or
+normalization. Wallets still own the trust decision for resolved cells.
