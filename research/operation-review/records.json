@@ -1,0 +1,28 @@
+[
+  {
+    "entry": "policy-unlock",
+    "sha256": "59b407f89478599ff26e81436044be38f121b43d5a4192cd34ee8e0890b9c394",
+    "bytes": 5040,
+    "artifact": "daf782d6062ebf0d63a37681c399d80fe40ae4b5aec61e92a37583e767f26267",
+    "sameAsMigration": true,
+    "bytesDelta": 0,
+    "plans": 21,
+    "plan": "4f2d2503bfdee2dee08d5ddd167767824aa4f1a66a16cb2c4b7b6fe054b2e91d",
+    "sites": [],
+    "passed": 3,
+    "skipped": 9
+  },
+  {
+    "entry": "src_main.cell-verify",
+    "sha256": "8d7f7fe8b860adeb0a2bc027b63674d049e624e29da3e27c92f88ef8a8078c85",
+    "bytes": 2584,
+    "artifact": "35c5e41a3c5d872e7b1ac7ba34ae7fc0ae7eb3c7ff2d9204e83cd1e88e31091a",
+    "sameAsMigration": true,
+    "bytesDelta": 0,
+    "plans": 7,
+    "plan": "71fcbd34b7d65dc84fd59c6e106a27862872e8869a3832cd4a46f0d0ead9c602",
+    "sites": [],
+    "passed": 10,
+    "skipped": 2
+  }
+]
