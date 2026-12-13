@@ -1,0 +1,71 @@
+--- a/research/wallet-coverage/check.mjs
++++ b/research/wallet-coverage/check.mjs
+@@ -3 +3,2 @@
+-import { readFileSync, readdirSync } from 'node:fs'
++import { createHash } from 'node:crypto'
++import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+@@ -8 +8,0 @@
+-const { reviewResolvedLockMessage: review } = await import(pathToFileURL(path(process.argv[2],'src/index.ts')))
+@@ -9,0 +10,43 @@
++const records = JSON.parse(readFileSync('../operation-review/records.json'))
++const results = []
++const packages = new Map()
++for(const record of records){
++  if(!record.entry.startsWith('policy')) continue
++  const name = record.entry.replace(/-unlock$/,'')
++  const base = path(process.argv[2],name)
++  const meta = JSON.parse(readFileSync(base+'/lock.elf.meta.json'))
++  const elf = readFileSync(base+'/lock.elf')
++  const hash = createHash('sha256').update(elf).digest('hex')
++  assert.equal(hash, record.sha256)
++  assert.equal(meta.artifact_hash,record.artifact)
++  const defs = meta.runtime.trusted_external_verifiers
++  assert.equal(defs.length,1)
++  const [external] = defs
++  assert.equal(external.operation,'exec')
++  assert.equal(external.scope,'lock:unlock')
++  assert.equal(external.hash_type,'data')
++  const sdk = await import(pathToFileURL(base+'/sdk/src/index.ts'))
++  const policy = '0x'+record.artifact, verifier = '0x'+external.code_hash
++  for(const key of [policy,verifier]){
++    assert.ok(!packages.has(key))
++    packages.set(key,{policy,verifier,hash,name,review:sdk.reviewResolvedLockMessage})
++  }
++}
++function select({tx,previous,translated,study},row) {
++  const head = tx.inputs[row.group[0]].previous_output
++  const parent = previous.find(t=>t.tx_hash===head.tx_hash).tx
++  const lock = parent.outputs[Number(head.index)].lock
++  assert.equal(lock.hash_type,'data2')
++  const pkg = packages.get(lock.code_hash)
++  assert.ok(pkg)
++  assert.equal(lock.code_hash, translated ? pkg.policy : pkg.verifier)
++  for(const key of translated ? [pkg.policy,pkg.verifier] : [pkg.verifier]){
++    const index = study.code_hashes.indexOf(key)
++    assert.ok(index>=0 && study.code_hashes.lastIndexOf(key)===index)
++    const deps = tx.cell_deps.filter(dep=>dep.dep_type==='code' &&
++      dep.out_point.tx_hash===study.deployment.tx_hash && Number(dep.out_point.index)===index)
++    assert.equal(deps.length,1)
++    if(key===pkg.policy) assert.equal(study.sha256[index],'0x'+pkg.hash)
++  }
++  return pkg
++}
+@@ -17 +60 @@
+-      cases.set(item.tx_hash,{tx:item.tx,previous:[study.deployment,...study[arm]],translated:arm === 'cellscript'})
++      cases.set(item.tx_hash,{study,tx:item.tx,previous:[study.deployment,...study[arm]],translated:arm === 'cellscript'})
+@@ -25 +68,11 @@
+-  const {tx, previous, translated} = cases.get(row.transaction)
++  const saved = cases.get(row.transaction)
++  const {tx, previous, translated} = saved
++  const {policy, verifier, name, review} = select(saved,row)
++  const staleDep = structuredClone(tx)
++  const idx = saved.study.code_hashes.indexOf(verifier)
++  const dep = staleDep.cell_deps.find(d=>Number(d.out_point.index)===idx)
++  dep.out_point.tx_hash='0x'+'00'.repeat(32)
++  assert.throws(()=>select({...saved,tx:staleDep},row))
++  assert.throws(()=>select({...saved,translated:!translated},row))
++  results.push({transaction:row.transaction,group:row.group,translated,name,policy,verifier,
++    deployment:saved.study.deployment.tx_hash,digest:row.digest,descriptor:row.descriptor})
+@@ -57,0 +111,2 @@
++assert.equal(new Set(results.filter(v=>v.translated).map(v=>v.policy)).size, packages.size/2)
++writeFileSync(path(process.argv[2],'review.json'),JSON.stringify(results,null,2)+'\n')
