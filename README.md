@@ -1,5 +1,7 @@
 # Quantum Resistant Lock Scripts in CellScript
 
+[Signing session v5](research/resolved-session/) · 6 generated SDK reviews matched the signed messages. Both signer orders produced identical transactions.
+
 [Resolved group messages](research/resolved-group/) · Two sets of 6 signer records distinguish absent and present-empty fields and check non-adjacent group coverage.
 
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.

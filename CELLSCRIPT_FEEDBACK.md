@@ -128,3 +128,13 @@ The generated `reviewResolvedLockMessage` accepts authenticated input
 records and an explicit profile. 6 Lock profiles from 4 transactions matched. All 18 controlled changes to the head seal, input data or OutPoint produced the expected results in each mode.
 Keep the independent Rust comparisons when changing serialization or
 normalization. Wallets still own the trust decision for resolved cells.
+
+## Medium · Relocating a source tree changes the approval session
+
+At a423151b0 run the [resolved session replay](research/resolved-session/)
+from two different directories. The stored source path changes the
+metadata hash. The same keys, transaction and policy yield different
+bundle hashes and session IDs. The driver now checks every portable request
+field and requires the adapter to refuse the old response. All 6 SDK
+reviews matched. Document this distinction for wallet storage. Always
+reconstruct authority and validate the proof before considering reuse.

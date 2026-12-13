@@ -1,0 +1,187 @@
+diff --git a/node/Cargo.toml b/node/Cargo.toml
+index d0a1a2e..205d017 100644
+--- a/node/Cargo.toml
++++ b/node/Cargo.toml
+@@ -11,0 +12,6 @@ publish = false
++camino = "1.1"
++cellscript = { path = "../target/mixed-deps/cellscript", default-features = false, features = ["cli","vm-runner"] }
++cellscript-ckb-adapter = { path = "../target/mixed-deps/cellscript/crates/cellscript-ckb-adapter" }
++cellscript-artifact-checker = { path = "../target/mixed-deps/cellscript/crates/cellscript-artifact-checker" }
++hex = "0.4"
++sha2 = "0.10"
+@@ -13 +19 @@ anyhow = "1"
+-cellscript-tools = { path = "../.deps/cellscript/crates/cellscript-tools" }
++cellscript-tools = { path = "../target/mixed-deps/cellscript/crates/cellscript-tools" }
+diff --git a/node/src/authorization.rs b/node/src/authorization.rs
+index 8dde4af..44481c4 100644
+--- a/node/src/authorization.rs
++++ b/node/src/authorization.rs
+@@ -68 +67,0 @@ pub fn sign(group: usize, keys: &[Key], msg: &[u8]) -> Result<Vec<u8>> {
+-#[cfg(test)]
+diff --git a/node/src/main.rs b/node/src/main.rs
+index 90b7268..89a96f2 100644
+--- a/node/src/main.rs
++++ b/node/src/main.rs
+@@ -7,0 +8 @@ use std::{fs, path::Path, process::Command, thread, time::Duration};
++mod bundle;
+@@ -8,0 +10 @@ mod chain;
++mod session;
+@@ -84 +86,7 @@ fn unsigned(
+-        (vec![input(parent, 0)], 0, 3 * UNIT - 2 * SHANNONS, b"return".to_vec(), vec![witness(None), hex0x(b"second extension")])
++        (
++            vec![input(parent, 0)],
++            0,
++            3 * UNIT - 2 * SHANNONS,
++            b"return".to_vec(),
++            vec![witness(None), hex0x(b"second extension")],
++        )
+@@ -160,5 +168,11 @@ fn run(
+-        let mut messages = vec![];
+-        for &(head, group) in heads(second) {
+-            let msg = message(parent, &tx, head)?;
+-            tx["witnesses"][head] = json!(witness(Some(sign(group, keys, &msg)?)));
+-            messages.push(hex0x(&msg));
++        let messages;
++        if translated {
++            (tx, messages) = session::run(deployment, parent, tx, codes, public, second, session::Source::Live(keys))?;
++        } else {
++            let mut original_messages = vec![];
++            for &(head, group) in heads(second) {
++                let msg = message(parent, &tx, head)?;
++                tx["witnesses"][head] = json!(witness(Some(sign(group, keys, &msg)?)));
++                original_messages.push(hex0x(&msg));
++            }
++            messages = original_messages;
+@@ -192,0 +207 @@ fn main() -> Result<()> {
++    ensure!(genesis["header"]["hash"] == session::GENESIS);
+diff --git a/node/src/receipts.rs b/node/src/receipts.rs
+index a2ea7e5..d031de2 100644
+--- a/node/src/receipts.rs
++++ b/node/src/receipts.rs
+@@ -40,0 +41,5 @@ fn replay_step(
++    if translated {
++        let (restored, _) =
++            session::run(deployment, parent, reconstructed.clone(), codes, public, second, session::Source::Saved(tx))?;
++        ensure!(&restored == tx);
++    }
+--- a/node/src/bundle.rs
++++ b/node/src/bundle.rs
+@@ -33,0 +34,3 @@
++fn root() -> &'static Path {
++    Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap()
++}
+@@ -36 +39,2 @@
+-    fs::copy(format!("research/failure-abi/source/{package}/src/main.cell"), path.join("src/main.cell")).unwrap();
++    fs::copy(root().join(format!("research/authoring-v16/source/{package}/src/main.cell")), path.join("src/main.cell"))
++        .unwrap();
+@@ -38 +42 @@
+-    let manifest = fs::read_to_string(format!("{package}/Cell.toml")).unwrap();
++    let manifest = fs::read_to_string(root().join(format!("{package}/Cell.toml"))).unwrap();
+@@ -54,24 +58,16 @@
+-const FAMILIES: &[(&str, &str)] = &[("signed", "ckb-sphincs+-msg")];
+-fn main() {
+-    let mut records = Vec::new();
+-    for &(family, domain) in FAMILIES {
+-        let saved: Value = serde_json::from_slice(&fs::read(format!("research/failure-abi/{family}.json")).unwrap()).unwrap();
+-        let network = json!({"chain_id":"ckb_integration_test","genesis_hash":saved["genesis"]});
+-        let work = &Path::new("target/mixed-review").join(family);
+-        let files = saved["files"].as_array().unwrap();
+-        let count = files.len() / 2;
+-        assert_eq!(files.len(), 2 * count);
+-        let mut packages = Vec::new();
+-        for idx in 0..count {
+-            let reference = files[idx].as_str().unwrap();
+-            assert!(reference.starts_with("target/upstream"));
+-            let original = fs::read(reference).unwrap();
+-            assert_eq!(hash(&original), saved["code_hashes"][idx]);
+-            assert_eq!(format!("0x{}", hex::encode(Sha256::digest(&original))), saved["sha256"][idx]);
+-            let package = Path::new(files[count + idx].as_str().unwrap()).file_stem().unwrap().to_str().unwrap();
+-            assert!(package.starts_with("policy"));
+-            packages.push(compile(work, package, count + idx, &network, &saved));
+-        }
+-        for idx in 0..2 {
+-            records.push(review(work, &saved, &network, &packages, family, domain, idx));
+-        }
++type Build = (ckb_types::core::TransactionView, [cellscript_ckb_adapter::ProtocolBundleMaterializationEvidence; 2]);
++pub(super) fn build(work: &Path, saved: &Value, parent: &Value, tx: &Value, domain: &str, idx: usize) -> Build {
++    let network = json!({"chain_id":"ckb_integration_test","genesis_hash":saved["genesis"]});
++    let files = saved["files"].as_array().unwrap();
++    let count = files.len() / 2;
++    assert_eq!(files.len(), 2 * count);
++    let mut packages = Vec::new();
++    for idx in 0..count {
++        let reference = files[idx].as_str().unwrap();
++        assert!(reference.starts_with("target/upstream"));
++        let original = fs::read(root().join(reference)).unwrap();
++        assert_eq!(hash(&original), saved["code_hashes"][idx]);
++        assert_eq!(format!("0x{}", hex::encode(Sha256::digest(&original))), saved["sha256"][idx]);
++        let package = Path::new(files[count + idx].as_str().unwrap()).file_stem().unwrap().to_str().unwrap();
++        assert!(package.starts_with("policy"));
++        packages.push(compile(work, package, count + idx, &network, saved));
+@@ -79 +75 @@
+-    write(Path::new("target/mixed-review/evidence.json"), &json!(records));
++    review(work, saved, &network, &packages, parent, tx, domain, idx)
+@@ -150 +146,10 @@
+-fn review(work: &Path, saved: &Value, network: &Value, packages: &[Vec<Value>], family: &str, domain: &str, idx: usize) -> Value {
++fn review(
++    work: &Path,
++    saved: &Value,
++    network: &Value,
++    packages: &[Vec<Value>],
++    parent: &Value,
++    tx: &Value,
++    domain: &str,
++    idx: usize,
++) -> Build {
+@@ -152,2 +156,0 @@
+-    let receipt = &saved["cellscript"][idx];
+-    let parent = if idx == 0 { &saved["deployment"] } else { &saved["cellscript"][0] };
+@@ -155,2 +157,0 @@
+-    assert_eq!(receipt["status"]["status"], "committed");
+-    let tx = &receipt["tx"];
+@@ -159 +160 @@
+-    assert_eq!(receipt["tx_hash"], id);
++
+@@ -183 +184 @@
+-    let mut policies = vec![];
++
+@@ -203 +204 @@
+-            policies.push(saved["files"][code].clone());
++
+@@ -233 +234 @@
+-    let mut sizes = vec![];
++
+@@ -237,2 +238 @@
+-        sizes.push(raw.len());
+-        let layout = if i < groups {
++        if i < groups {
+@@ -240,9 +240,12 @@
+-            assert!(!table.lock().to_opt().unwrap().raw_data().is_empty());
+-            assert_eq!(table.input_type().to_opt().unwrap().raw_data().len(), 5);
+-            assert!(table.output_type().to_opt().unwrap().raw_data().is_empty());
+-            format!("WitnessArgs({}:lock,input_type,output_type)", policies[i])
+-        } else if i == ins.len() {
+-            "raw-extra".into()
+-        } else {
+-            "group-continuation".into()
+-        };
++            let mut slot = json!({});
++            for (key, field) in
++                [("lock", table.lock()), ("input_type", table.input_type()), ("output_type", table.output_type())]
++            {
++                let bytes = field.to_opt().unwrap().raw_data();
++                slot[key] = json!(hash(&bytes));
++                slot[format!("{key}_bytes")] = json!(format!("0x{}", hex::encode(&bytes)));
++            }
++            slots.push(slot);
++            continue;
++        }
++        let layout: &str = if i == ins.len() { "raw-extra" } else { "group-continuation" };
+@@ -263 +266 @@
+-        for index in 0..slots.len() {
++        for index in groups..slots.len() {
+@@ -300,3 +303 @@
+-    json!({"trial":family,"step":stage,"transaction":id,"bytes":original.as_slice().len(),"sha256":hex::encode(Sha256::digest(original.as_slice())),
+-        "recipe":recipe,"developer":da.artifact_assurance,"architect":db.artifact_assurance,"witness_bytes":sizes,"policies":policies,
+-        "signing_domain":domain,"stale_commitments_rejected_per_mode":slots.len(),"wrong_script_rejected":true,"lock_groups":groups})
++    (a, [da, db])
