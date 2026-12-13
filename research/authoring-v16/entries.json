@@ -1,0 +1,298 @@
+[
+  {
+    "path": "policy",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "policy-unlock",
+    "before": {
+      "sha": "59b407f89478599ff26e81436044be38f121b43d5a4192cd34ee8e0890b9c394",
+      "bytes": 5040,
+      "facts": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+      "plan": "cf12828b04811892482a8cec02f2f440d069bcae0e35c35746a53a72c8edeaf5",
+      "plans": 21,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "unlock",
+          1664
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__cellscript_witness_bounded_resolve",
+          96
+        ],
+        [
+          "__ckb_cell_count",
+          64
+        ],
+        [
+          "__ckb_cell_data_hash_field",
+          64
+        ],
+        [
+          "__ckb_cell_lock_size",
+          32
+        ],
+        [
+          "__ckb_exec_cell_dep_u8_args",
+          64
+        ],
+        [
+          "__ckb_require_cell_data_hash",
+          64
+        ],
+        [
+          "__ckb_source_cell_dep",
+          0
+        ],
+        [
+          "__ckb_source_group_input",
+          0
+        ],
+        [
+          "__ckb_witness_bounded_size",
+          16
+        ],
+        [
+          "__ckb_witness_bounded_u8",
+          64
+        ],
+        [
+          "_cellscript_entry",
+          0
+        ]
+      ]
+    },
+    "after": {
+      "sha": "59b407f89478599ff26e81436044be38f121b43d5a4192cd34ee8e0890b9c394",
+      "bytes": 5040,
+      "facts": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+      "plan": "4f2d2503bfdee2dee08d5ddd167767824aa4f1a66a16cb2c4b7b6fe054b2e91d",
+      "plans": 21,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "unlock",
+          1664
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__cellscript_witness_bounded_resolve",
+          96
+        ],
+        [
+          "__ckb_cell_count",
+          64
+        ],
+        [
+          "__ckb_cell_data_hash_field",
+          64
+        ],
+        [
+          "__ckb_cell_lock_size",
+          32
+        ],
+        [
+          "__ckb_exec_cell_dep_u8_args",
+          64
+        ],
+        [
+          "__ckb_require_cell_data_hash",
+          64
+        ],
+        [
+          "__ckb_source_cell_dep",
+          0
+        ],
+        [
+          "__ckb_source_group_input",
+          0
+        ],
+        [
+          "__ckb_witness_bounded_size",
+          16
+        ],
+        [
+          "__ckb_witness_bounded_u8",
+          64
+        ],
+        [
+          "_cellscript_entry",
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "path": "src/main.cell",
+    "kind": "action",
+    "name": "verify",
+    "entry": "src_main.cell-verify",
+    "before": {
+      "sha": "8d7f7fe8b860adeb0a2bc027b63674d049e624e29da3e27c92f88ef8a8078c85",
+      "bytes": 2584,
+      "facts": "df2707247b51177c9dcd9f7763a01777ac4a506a24fcee59da309f276c711c06",
+      "plan": "714b2bed49f3457df21fac23613ceb79d2083ae32a5f5f905e94667c8e55fdf4",
+      "plans": 7,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "verify",
+          304
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__cellscript_witness_bounded_resolve",
+          96
+        ],
+        [
+          "__ckb_source_input",
+          0
+        ],
+        [
+          "__ckb_witness_bounded_size",
+          16
+        ],
+        [
+          "__ckb_witness_bounded_u8",
+          64
+        ],
+        [
+          "_cellscript_entry",
+          0
+        ]
+      ]
+    },
+    "after": {
+      "sha": "8d7f7fe8b860adeb0a2bc027b63674d049e624e29da3e27c92f88ef8a8078c85",
+      "bytes": 2584,
+      "facts": "df2707247b51177c9dcd9f7763a01777ac4a506a24fcee59da309f276c711c06",
+      "plan": "71fcbd34b7d65dc84fd59c6e106a27862872e8869a3832cd4a46f0d0ead9c602",
+      "plans": 7,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "verify",
+          304
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__cellscript_witness_bounded_resolve",
+          96
+        ],
+        [
+          "__ckb_source_input",
+          0
+        ],
+        [
+          "__ckb_witness_bounded_size",
+          16
+        ],
+        [
+          "__ckb_witness_bounded_u8",
+          64
+        ],
+        [
+          "_cellscript_entry",
+          0
+        ]
+      ]
+    }
+  }
+]

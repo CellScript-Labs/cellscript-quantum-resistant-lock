@@ -1,0 +1,48 @@
+module slh_dsa::authorization;
+
+// Structural policy for SHA2-128s and SHAKE-128s records.
+// Signature presence is distinct from signature verification.
+pub lock unlock() {
+    let input = source::group_input(0);
+    require ckb::cell_lock_size(input) == 85;
+    let data = witness::bounded_lock(input, 65536);
+    require data.size > 4;
+    require witness::byte(data, 0) == 128;
+    let first = witness::byte(data, 1);
+    let threshold = witness::byte(data, 2);
+    let keys = witness::byte(data, 3);
+    require threshold > 0;
+    require first <= threshold;
+    require threshold <= keys;
+    let mut cursor = 4;
+    let mut present = 0;
+    for i in 0..keys {
+        let flag = witness::byte(data, cursor);
+        require (flag == 98) || (flag == 99) || (flag == 110) || (flag == 111);
+        cursor = cursor + 33;
+        if (flag == 99) || (flag == 111) {
+            present = present + 1;
+            cursor = cursor + 7856;
+        } else {
+            require i >= first;
+        }
+        require cursor <= data.size;
+    }
+    require present == threshold;
+    require cursor == data.size;
+
+    // The original Lock rechecks the complete policy and signature.
+    let verifier = Hash::from_bytes(b"\x42\x7c\x61\x93\xbf\x27\xe4\x1e\xab\x2e\x6a\xd8\xf7\xbf\x11\x7d\x84\xd3\x10\xc2\xb2\xd2\x6f\x8d\xe0\x52\x7e\x40\x14\x56\x25\x4d");
+    let count = ckb::cell_count(source::cell_dep(0));
+    let mut position = count;
+    for index in 0..count {
+        if ckb::cell_data_hash_field(source::cell_dep(index)) == verifier {
+            position = index;
+            break;
+        }
+    }
+    require position < count;
+    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\x42\x7c\x61\x93\xbf\x27\xe4\x1e\xab\x2e\x6a\xd8\xf7\xbf\x11\x7d\x84\xd3\x10\xc2\xb2\xd2\x6f\x8d\xe0\x52\x7e\x40\x14\x56\x25\x4d"), 1, 49, 0, 0, 0);
+    require false;
+    true
+}

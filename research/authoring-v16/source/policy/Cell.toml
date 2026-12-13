@@ -1,0 +1,25 @@
+[package]
+name = "quantum-resistant-lock-policy"
+edition = "2027"
+cellscript_version = "=0.33.0-alpha.2"
+version = "0.1.0"
+entry = "src/main.cell"
+
+[dependencies]
+
+[build]
+target = "riscv64-elf"
+target_profile = "ckb"
+
+[[deploy.ckb.trusted_external_verifiers]]
+schema = "cellscript-trusted-external-verifier-v1"
+name = "slh-dsa"
+scope = "lock:unlock"
+operation = "exec"
+adapter = "u8-args-v1"
+code_hash = "427c6193bf27e41eab2e6ad8f7bf117d84d310c2b2d26f8de0527e401456254d"
+hash_type = "data"
+source_identity = "sphincs-all-in-one-lock 082c0a19ce4e0b2c0b00f7b46f423f59a30afc71"
+applicability = "Only the first group witness and the upstream signing rules of the executing Lock"
+trust_basis = "The unmodified upstream Lock rebuilt by scripts/reference.sh"
+guarantees = ["Execute the complete upstream policy, script argument binding, transcript and signature checks"]

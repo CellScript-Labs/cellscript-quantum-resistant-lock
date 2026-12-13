@@ -1,0 +1,31 @@
+module slh_dsa::threshold;
+
+// Structural policy for SHA2-128s and SHAKE-128s records.
+// Signature presence is distinct from signature verification.
+pub action verify() {
+    let data = witness::bounded_lock(witness::args(0), 65536);
+    require data.size > 4;
+    require witness::byte(data, 0) == 128;
+    let first = witness::byte(data, 1);
+    let threshold = witness::byte(data, 2);
+    let keys = witness::byte(data, 3);
+    require threshold > 0;
+    require first <= threshold;
+    require threshold <= keys;
+    let mut cursor = 4;
+    let mut present = 0;
+    for i in 0..keys {
+        let flag = witness::byte(data, cursor);
+        require (flag == 98) || (flag == 99) || (flag == 110) || (flag == 111);
+        cursor = cursor + 33;
+        if (flag == 99) || (flag == 111) {
+            present = present + 1;
+            cursor = cursor + 7856;
+        } else {
+            require i >= first;
+        }
+        require cursor <= data.size;
+    }
+    require present == threshold;
+    require cursor == data.size;
+}
