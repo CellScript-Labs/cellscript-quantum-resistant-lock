@@ -72,3 +72,7 @@ Remove the Lock field from a canonical witness, then test too few signatures, an
 **Performance and maintenance.** The mapped policy adds 1,336 ELF bytes and 1,312 peak stack bytes. The five accepted groups cost 2,021,489 more cycles in total. The group includes verification of changed messages. This result alone cannot attribute the increase to a single header read. The strict no-increase target remains open. Measure each new precondition separately before claiming zero overhead. Use the [commands and raw data](research/failure-abi/README.md) to repeat the comparison. The ordinary build cannot run the development comparison until its compiler is available independently.
 
 The parent accounts for 10835 additional cycles across five successes. The original verifier changes by 2008984 and the scheduler and loader by 1670. The [per-generation comparison](research/failure-abi/README.md#where-the-successful-cycles-went) separates those terms. A group total alone overstates or understates the overhead of the policy.
+
+## 0.40 signed replay · b52e7e278 · Verified scope
+
+Run the [signed study](research/mixed-bundle/) with the pinned compiler and SDK. The rotation and return preserve the deployed policy and every signed byte. Both modes reject all six stale commitments. The 15,848-byte group witness remains a raw slot outside the native entry decoder. This result covers completed transactions. It leaves automatic signing and untested compositions open.

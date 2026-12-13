@@ -1,5 +1,11 @@
 # SLH-DSA threshold signing groups with frozen witnesses
 
+## 0.40 signed replay
+
+[Compiler b52e7e278](https://github.com/CellScript-Labs/CellScript/commit/b52e7e27804424cbd42f3ed31f51051c5a4ad73a) replaces [the earlier study pin](https://github.com/CellScript-Labs/CellScript/commit/c4a998a866828cec0de1178e6cda8c3317b345a0) for this replay. The rotation and return preserve the deployed policy and every signed byte. Both modes reject all six stale commitments. The 15,848-byte group witness remains a raw slot outside the native entry decoder. The signed archive and the original translation pin stay fixed. The signed-admission CI job fetches the two pinned dependencies and runs the full replay.
+
+## Scope
+
 The same policy ELF serves two distinct Lock groups in one rotation. The first group requires two of three signatures and includes the required key. A different policy signs the return. Each [transaction](evidence.json) came from the [Failure ABI study](../failure-abi/). The [development compiler](compiler.rev) and [generated SDKs](check.mjs) reproduce the actual policy artifacts and preserve each complete signed transaction. Developer and Architect check separate evidence. The original verifier still performs the cryptographic checks.
 
 | Trial | Operation | Witness bytes in order | Signed transaction bytes |
@@ -19,10 +25,10 @@ Each mode rejects 6 individual changes under stale commitments and rejects a Rec
 
 ### Reproduce
 
-Use the [build prerequisites](../../README.md#reproduce), Node 22.18 or later and a full clone with the [historical study](../failure-abi/baseline.rev). Supply Git checkouts containing the development compiler and the [SDK pin](sdk.rev). The compiler commit may be unavailable on the public remote.
+Use the [build prerequisites](../../README.md#reproduce), Node 22.18 or later and a full clone with the [historical study](../failure-abi/baseline.rev). Supply Git checkouts containing the development compiler and the [SDK pin](sdk.rev).
 
 ```bash
 research/mixed-bundle/replay.sh /path/to/CellScript /path/to/ckb-sdk-rust
 ```
 
-The script extracts both dependencies, builds missing upstream verifiers, regenerates the projections and runs the [offline VM replay](verify.sh) with the newly compiled policies. CI runs the original public study and checks saved relationships with `node research/mixed-bundle/check.mjs --records-only`. These tests do not exercise automatic wallet coordination or demonstrate a live network upgrade.
+The script extracts both dependencies, builds missing upstream verifiers, regenerates the projections and runs the [offline VM replay](verify.sh) with the newly compiled policies. CI rebuilds the signed study and runs the original public checks separately. These tests do not exercise automatic wallet coordination or demonstrate a live network upgrade.
