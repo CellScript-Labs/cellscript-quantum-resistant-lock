@@ -1,5 +1,7 @@
 # Signed SLH-DSA transactions
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-quantum-resistant-lock/blob/cc76f1002a54dda51d2c4a54d69edac8c9bbb2dd/docs/SIGNED_NODE.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 The [saved trial](signed.json) uses [CKB 0.207.0](https://github.com/nervosnetwork/ckb/commit/f7fa4436737756f97a24e254f22c13a36316ecea) on the local integration chain. This is the Rust all-in-one verifier with two 128s parameter sets. All translated spends use a CellScript policy and a hash-bound complete upstream verifier. The signatures authenticate spends of the research Locks. The disposable miner uses the integration chain's always-success Lock to deploy and fund the experiment.
 
 ## Reproduce

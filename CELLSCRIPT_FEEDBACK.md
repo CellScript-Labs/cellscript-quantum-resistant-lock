@@ -1,5 +1,9 @@
 # CellScript feedback · Quantum Resistant Lock Scripts
 
+## Default build at [246a0694](compiler.rev)
+
+16 paired numeric exits match, including 11 rejections. See the [VM measurements and replay](docs/DEFAULT.md). A policy-level stack measurement omits the original verifier. Use per-generation traces for SLH-DSA and check signer coverage against the deployed Lock.
+
 ## High · Signer coverage needs a deployment binding
 
 Both threshold groups use the same deployed policy. The complete Script identity distinguishes the owners.

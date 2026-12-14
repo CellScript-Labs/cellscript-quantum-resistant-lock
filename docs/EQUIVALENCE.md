@@ -1,5 +1,7 @@
 # Quantum Resistant Lock Scripts evidence · 2026-12-12
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-quantum-resistant-lock/blob/cc76f1002a54dda51d2c4a54d69edac8c9bbb2dd/docs/EQUIVALENCE.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 This page describes the earlier isolated predicate. See the [signed Lock comparison](POLICY.md) for original-ELF evidence.
 
 ## Reference and coverage

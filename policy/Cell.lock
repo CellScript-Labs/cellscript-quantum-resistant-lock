@@ -6,7 +6,7 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "quantum-resistant-lock-policy"
 version = "0.1.0"
-source_hash = "15bede0425046f6ce4bd64867ddec547775e0fb80a525dc9f156af1f2e2298d8"
+source_hash = "2be98a4fed0c9ab9ac4b98be76005af156501df351e9cb0ffbdca0fc32a932a7"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 

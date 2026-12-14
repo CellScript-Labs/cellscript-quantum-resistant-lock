@@ -26,16 +26,14 @@ fn accept(ctx: &Vm, tx: &packed::Transaction, cycles: &Value) -> Result<()> {
     Ok(())
 }
 
-fn replay_step(
-    ctx: &mut Vm,
-    deployment: &Value,
-    parent: &Value,
-    receipt: &Value,
-    codes: &[String],
-    public: &[Vec<u8>],
-    translated: bool,
-    second: bool,
-) -> Result<()> {
+struct Deployment<'a> {
+    receipt: &'a Value,
+    codes: &'a [String],
+    public: &'a [Vec<u8>],
+}
+
+fn replay_step(ctx: &mut Vm, setup: &Deployment<'_>, parent: &Value, receipt: &Value, translated: bool, second: bool) -> Result<()> {
+    let Deployment { receipt: deployment, codes, public } = *setup;
     let tx = &receipt["tx"];
     let mut reconstructed = unsigned(deployment, parent, codes, public, translated, second)?;
     let mut messages = vec![];
@@ -48,7 +46,7 @@ fn replay_step(
     }
     ensure!(receipt["messages"] == json!(messages));
     ensure!(tx == &reconstructed);
-    let cases = controls(tx, translated, second)?;
+    let cases = controls(tx, second)?;
     let rejected = receipt["rejected"].as_array().context("rejections")?;
     ensure!(rejected.len() == cases.len());
     for (result, c) in rejected.iter().zip(cases) {
@@ -98,6 +96,7 @@ fn replay(mut saved: Value) -> Result<()> {
     let setup = &deployment["tx"];
     ensure!(setup["outputs"].as_array().context("deployment outputs")?.len() == FILES.len() + 7);
     insert(&mut ctx, deployment)?;
+    let deployed = Deployment { receipt: deployment, codes: &codes, public: &public };
     for translated in [false, true] {
         for (i, group) in [0, 1, 0].into_iter().enumerate() {
             let j = FILES.len() + if translated { 3 } else { 0 } + i;
@@ -106,8 +105,8 @@ fn replay(mut saved: Value) -> Result<()> {
         }
         let steps = saved[if translated { "cellscript" } else { "original" }].as_array().context("steps")?;
         ensure!(steps.len() == 2);
-        replay_step(&mut ctx, deployment, deployment, &steps[0], &codes, &public, translated, false)?;
-        replay_step(&mut ctx, deployment, &steps[0], &steps[1], &codes, &public, translated, true)?;
+        replay_step(&mut ctx, &deployed, deployment, &steps[0], translated, false)?;
+        replay_step(&mut ctx, &deployed, &steps[0], &steps[1], translated, true)?;
     }
     Ok(())
 }

@@ -92,14 +92,7 @@ fn unsigned(
             vec![witness(None), witness(None), hex0x(b"same group continuation"), hex0x(b"first extension")],
         )
     };
-    transaction(
-        &inputs,
-        vec![output(amount, &lock(group, codes, public, translated))],
-        vec![hex0x(&data)],
-        deps,
-        witnesses,
-        vec![],
-    )
+    transaction(&inputs, vec![output(amount, &lock(group, codes, public, translated))], vec![hex0x(&data)], deps, witnesses, vec![])
 }
 
 struct Control {
@@ -109,7 +102,7 @@ struct Control {
     tx: Value,
 }
 
-fn controls(tx: &Value, translated: bool, second: bool) -> Result<Vec<Control>> {
+fn controls(tx: &Value, second: bool) -> Result<Vec<Control>> {
     let alter = |index: usize| -> Result<Value> {
         let mut changed = tx.clone();
         let mut data = decode_hex(tx["witnesses"][index].as_str().context("witness")?)?;
@@ -135,7 +128,7 @@ fn controls(tx: &Value, translated: bool, second: bool) -> Result<Vec<Control>> 
         rows.push(Control { name: "extra witness", head: 0, exit: BAD_SIGNATURE, tx: alter(1)? });
         let mut changed = tx.clone();
         changed["witnesses"][0] = json!(witness(None));
-        rows.push(Control { name: "absent lock field", head: 0, exit: if translated { 67 } else { BAD_FORMAT }, tx: changed });
+        rows.push(Control { name: "absent lock field", head: 0, exit: BAD_FORMAT, tx: changed });
         let mut changed = tx.clone();
         changed["outputs_data"][0] = json!(hex0x(b"Return"));
         rows.push(Control { name: "different output data", head: 0, exit: BAD_SIGNATURE, tx: changed });
@@ -145,14 +138,7 @@ fn controls(tx: &Value, translated: bool, second: bool) -> Result<Vec<Control>> 
     Ok(rows)
 }
 
-fn run(
-    net: &CkbDevnet,
-    deployment: &Value,
-    codes: &[String],
-    public: &[Vec<u8>],
-    keys: &[Key],
-    translated: bool,
-) -> Result<Value> {
+fn run(net: &CkbDevnet, deployment: &Value, codes: &[String], public: &[Vec<u8>], keys: &[Key], translated: bool) -> Result<Value> {
     let mut steps = vec![];
     for second in [false, true] {
         let parent = if second { &steps[0] } else { deployment };
@@ -164,7 +150,7 @@ fn run(
             messages.push(hex0x(&msg));
         }
         let mut rejected = vec![];
-        for c in controls(&tx, translated, second)? {
+        for c in controls(&tx, second)? {
             let group = heads(second)[c.head].1;
             let code = &codes[code_index(group, translated)];
             let source = format!("Inputs[{}].Lock", c.head);

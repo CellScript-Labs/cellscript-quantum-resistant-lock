@@ -1,5 +1,7 @@
 # Witness handling and review
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-quantum-resistant-lock/blob/cc76f1002a54dda51d2c4a54d69edac8c9bbb2dd/docs/WITNESS.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 [Recorded layouts](witness.json) · [Executable checks](../tests/witness.rs) · [Signed transactions](SIGNED_NODE.md) · [Feedback](../CELLSCRIPT_FEEDBACK.md)
 
 ## This implementation

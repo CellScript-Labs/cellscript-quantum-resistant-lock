@@ -24,7 +24,7 @@
             "location": "input",
             "port": "spend",
             "script": {
-              "args": "0xf490bf6cf8330d86578ac6977fb9d73cc5045b235424375adf3e5d5ce19a38de",
+              "args": "0xbde93878b0891d51e94a0964f7a0fd5b6e387a13f4229785184cff7f255063fc",
               "code_hash": "0x5c682e7b572ed8cd366debb1de935d07dae16d4c4d426cee160bb9c7bff8ccb0",
               "hash_type": "data2"
             },
@@ -46,7 +46,7 @@
             "location": "input",
             "port": "spend",
             "script": {
-              "args": "0xdb0861c782e0a40ef55196f8a8251a4337f7e9060915158cbe3240cb16a75974",
+              "args": "0xc198e5e3fa3db078ddf3db2e64fcefbb7f9c6adece390c1039187706d676bb22",
               "code_hash": "0x5c682e7b572ed8cd366debb1de935d07dae16d4c4d426cee160bb9c7bff8ccb0",
               "hash_type": "data2"
             },
@@ -63,11 +63,11 @@
         "continuation"
       ]
     },
-    "sha256": "ed7ff4d0f33cfbe320b988441a11b2ddb93cdf633c433a35b180a8597ad808f1",
+    "sha256": "720b61656ad80d007217ca85a53cfd832e55408e1987a00f216817b4b398fbb9",
     "signing_domain": "ckb-sphincs+-msg",
     "stale_commitments_rejected_per_mode": 4,
     "step": "rotation",
-    "transaction": "0x3e733a4b309eef6e898946aa94ddc4edf949a597cedbc97b2f332fc63d326809",
+    "transaction": "0x4fe7f36179709aa645c8197a1cf5fbc8ea7701c8c5b0a5b227d33ad641d3abe0",
     "trial": "signed",
     "witness_bytes": [
       15848,
@@ -96,7 +96,7 @@
             "location": "input",
             "port": "spend",
             "script": {
-              "args": "0xcd3aa0b6d41859d1f5ce0ed26143ba0efaab2dc6daa85bd4797eff886ef0a503",
+              "args": "0xf312feea03efdf07a2a5c3d09f0b6464c1fcd4e787c3882aefc563f54cac6c47",
               "code_hash": "0x5c682e7b572ed8cd366debb1de935d07dae16d4c4d426cee160bb9c7bff8ccb0",
               "hash_type": "data2"
             },
@@ -114,11 +114,11 @@
         "first"
       ]
     },
-    "sha256": "da3c20f50d9d8e02968cfd4e70d48cede9e6f92f3be8c0b2c888b457925c1d52",
+    "sha256": "6f0868b1d689622aadb3a62c3ee2229e8e8fb369b6e59ec482d3f867b21e14c4",
     "signing_domain": "ckb-sphincs+-msg",
     "stale_commitments_rejected_per_mode": 2,
     "step": "return",
-    "transaction": "0xdbc2e7f7e690e7aae220760e0afe47f182971e3133e5fb6c02399fbda209e8da",
+    "transaction": "0x9e810afc720fc843c890d88b538bd5a8ac21913bd9b5fbc4c067cd283d595963",
     "trial": "signed",
     "witness_bytes": [
       7926,

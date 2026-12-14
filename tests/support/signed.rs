@@ -135,11 +135,7 @@ fn signed_lock_replay() {
     use Change::*;
     let built = cellscript::compile_path_with_executable_surface_policy(
         "policy",
-        cellscript::CompileOptions {
-            target: Some("riscv64-elf".into()),
-            target_profile: Some("ckb".into()),
-            ..Default::default()
-        },
+        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
         Some(cellscript::CompileEntryScope::Lock("unlock".into())),
         cellscript::ExecutableSurfacePolicy::DenyFailClosed,
     )
@@ -190,6 +186,7 @@ fn signed_lock_replay() {
         eprintln!("reference exit {}", a["exit"]);
         eprintln!("{change:?} translated");
         let b = run(translated, Some(&original), change, &keys);
+        assert_eq!(b["exit"], a["exit"], "{change:?}");
         assert_eq!(a["tx_bytes"].as_u64().unwrap() + 37, b["tx_bytes"]);
         assert_ne!(a["signing_digest"], b["signing_digest"]);
         rows.push(json!({"case":change,"upstream":a,"cellscript":b}));

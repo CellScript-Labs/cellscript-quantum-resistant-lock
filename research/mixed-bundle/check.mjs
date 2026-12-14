@@ -12,7 +12,7 @@ const profiles = [
 assert.equal(evidence.length, profiles.length * 2)
 const codes = new Set()
 for (const [family, domain, rotation, back, slots, smaller] of profiles) {
-  const saved = json(`research/failure-abi/${family}.json`)
+  const saved = json(`docs/${family}.json`)
   const base = `target/mixed-review/${family}`
   for (const [i, receipt] of saved.cellscript.entries()) {
     const {tx} = receipt

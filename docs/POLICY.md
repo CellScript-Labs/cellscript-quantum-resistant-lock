@@ -1,5 +1,7 @@
 # Signed Lock comparison
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-quantum-resistant-lock/blob/cc76f1002a54dda51d2c4a54d69edac8c9bbb2dd/docs/POLICY.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 The [CellScript Lock](../policy/src/main.cell) checks the supported policy and locates the [original Lock](https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/082c0a19ce4e0b2c0b00f7b46f423f59a30afc71/contracts/sphincs-all-in-one-lock/src/main.rs) by its CKB data hash. It uses the trusted EXEC binding in [Cell.toml](../policy/Cell.toml). The original ELF executes all its checks again including public key binding, transcript generation and signature verification. This design measures the overhead of an additional policy check. The cryptographic implementation remains external. No reduction in verifier cost is assumed.
 
 The parent checks 32-byte Script arguments and a bounded WitnessArgs.lock field of at most 65,536 bytes. It reads the 0x80 header, required prefix length, exact threshold, key count, flags, record sizes and trailing-byte condition. It admits SHA2-128s and SHAKE-128s records. The first ten cases use SHA2-128s signatures. The one-of-two case includes an unsigned SHAKE-128s record. Its public-key bytes participate in the argument commitment.

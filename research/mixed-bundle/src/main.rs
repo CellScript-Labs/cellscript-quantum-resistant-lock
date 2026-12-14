@@ -33,7 +33,7 @@ fn write(path: &Path, data: &Value) {
 }
 fn freeze(path: &Path, network: &Value, package: &str) {
     fs::create_dir_all(path.join("src")).unwrap();
-    fs::copy(format!("research/failure-abi/source/{package}/src/main.cell"), path.join("src/main.cell")).unwrap();
+    fs::copy(format!("{package}/src/main.cell"), path.join("src/main.cell")).unwrap();
     let genesis = network["genesis_hash"].as_str().unwrap();
     let manifest = fs::read_to_string(format!("{package}/Cell.toml")).unwrap();
     fs::write(
@@ -55,7 +55,7 @@ const FAMILIES: &[(&str, &str)] = &[("signed", "ckb-sphincs+-msg")];
 fn main() {
     let mut records = Vec::new();
     for &(family, domain) in FAMILIES {
-        let saved: Value = serde_json::from_slice(&fs::read(format!("research/failure-abi/{family}.json")).unwrap()).unwrap();
+        let saved: Value = serde_json::from_slice(&fs::read(format!("docs/{family}.json")).unwrap()).unwrap();
         let network = json!({"chain_id":"ckb_integration_test","genesis_hash":saved["genesis"]});
         let work = &Path::new("target/mixed-review").join(family);
         let files = saved["files"].as_array().unwrap();
@@ -89,6 +89,7 @@ fn compile(work: &Path, package: &str, code: usize, network: &Value, saved: &Val
     let module = compile_ordinary_module(root, "dev", Default::default(), entry.clone()).unwrap();
     let independent = compile_module(root, "dev", Default::default(), entry).unwrap();
     let [elf, metadata, record, map] = independent.bundle();
+    assert_eq!(elf, fs::read(format!("target/artifacts/{package}.elf")).unwrap());
     assert_eq!(hash(elf), saved["code_hashes"][code]);
     assert_eq!(module.artifact(), elf);
     assert_eq!(format!("0x{}", hex::encode(Sha256::digest(elf))), saved["sha256"][code]);
@@ -186,9 +187,8 @@ fn review(work: &Path, saved: &Value, network: &Value, packages: &[Vec<Value>], 
         let owner = if i == 2 { "first" } else { name };
         let script = &cells[i]["lock"];
         assert_eq!(script["hash_type"], "data2");
-        roles.push(
-            json!({"name":name,"artifact":owner,"location":"input","index":i,"ownership":"shared-read","expected_lock":script}),
-        );
+        roles
+            .push(json!({"name":name,"artifact":owner,"location":"input","index":i,"ownership":"shared-read","expected_lock":script}));
         let mut action = json!({"inputs":["spend"]});
         if i == 0 {
             action["outputs"] = json!(["destination"]);
@@ -249,10 +249,9 @@ fn review(work: &Path, saved: &Value, network: &Value, packages: &[Vec<Value>], 
         let abi = hash(layout.as_bytes());
         let digest = hash(&raw);
         slots.push(json!({"raw":{"bytes":tx["witnesses"][i],"schema_hash":abi,"commitment":digest}}));
-        claims.push(
-            json!({"name":format!("pack-{i}"),"artifact":if i==1 && groups==2 {"second"}else{"first"},"field":"raw","index":i,
-            "ownership":"exclusive-write","abi":abi,"value_commitment":digest,"signing_domain":domain}),
-        );
+        claims
+            .push(json!({"name":format!("pack-{i}"),"artifact":if i==1 && groups==2 {"second"}else{"first"},"field":"raw","index":i,
+            "ownership":"exclusive-write","abi":abi,"value_commitment":digest,"signing_domain":domain}));
     }
     let mut data = json!({"schema":"cellscript-protocol-bundle-input-v1","network":network,
         "transaction":{"version":0,"inputs":inputs,"outputs":outputs,"cell_deps":deps,"header_deps":[],"witnesses":slots,

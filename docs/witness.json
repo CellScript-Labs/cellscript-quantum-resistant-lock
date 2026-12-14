@@ -1,6 +1,6 @@
 {
   "upstream": "082c0a19ce4e0b2c0b00f7b46f423f59a30afc71",
-  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "compiler": "246a0694582619ed54f2f2d2f53d1fc730713fe9",
   "files": {
     "signed.json": {
       "/cellscript/0": {
@@ -33,7 +33,7 @@
             "bytes": 15
           }
         ],
-        "sha256": "9dfa8e08440170b3b38d48871a0e21bdbbee95e9a8897c4714ccd531bfb57fbd"
+        "sha256": "eccf2945be6ec0c24956e1c79daf1186ce0cbc23ea2d45133e9d74cd2ddaa62e"
       },
       "/cellscript/1": {
         "input_count": 1,
@@ -53,12 +53,12 @@
             "bytes": 16
           }
         ],
-        "sha256": "17aca4e3506a85ce215da4b83dd2c856d948b004b45ab18ac463f30ffbb59d4d"
+        "sha256": "5ff432ac5d38c19c1eae197716930311b21f5e236676e063c93c5bb38cb5b758"
       },
       "/deployment": {
-        "input_count": 95,
+        "input_count": 96,
         "setup": true,
-        "sha256": "0e983e54d932f85f4c421a2429d968debf6c38b57f81ee98d01f4fa7b7e463d7"
+        "sha256": "62657338547f2aefadf5936047bfa33acbb9b3194e5a40e9d3fb902836b39b9e"
       },
       "/original/0": {
         "input_count": 3,
@@ -90,7 +90,7 @@
             "bytes": 15
           }
         ],
-        "sha256": "70cc2f18d72f25eec58336de47b3102e74338ff24128f41ee93345e1e5ff351e"
+        "sha256": "202db53ab53dc2a9ac0663f413ac18d90fc507df8d9ec934e9061e5b43d1022f"
       },
       "/original/1": {
         "input_count": 1,
@@ -110,7 +110,7 @@
             "bytes": 16
           }
         ],
-        "sha256": "f06927f77bb4aa61b098daf0e4b8dd116ee8a6e70c701656ed16b075cee86775"
+        "sha256": "997477a576dba5e8de30c42aed8aceea915005e76537ef80b1739f933c1fb15e"
       }
     }
   }
