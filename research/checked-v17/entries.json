@@ -1,0 +1,38 @@
+[
+  {
+    "path": "policy",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "policy-unlock",
+    "scope": "quantum-resistant-lock",
+    "bytes": 5968,
+    "elf": "ae26ad430432d2f9777b7636b952edc97ef30d02c962f8b9aa8f30f45a8270ea",
+    "effects": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+    "plans": 34,
+    "proof": "281924b737640546200db847f8f2b349a0eafb983e8cdd408a35ab7775ce1caf",
+    "selectors": "9d4acd453368ef558e04e4841e229a0c9e1b6d1f90f75744a960fe544d5ee58f",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "src/main.cell",
+    "kind": "action",
+    "name": "verify",
+    "entry": "src_main.cell-verify",
+    "scope": "quantum-resistant-lock",
+    "bytes": 2584,
+    "elf": "8d7f7fe8b860adeb0a2bc027b63674d049e624e29da3e27c92f88ef8a8078c85",
+    "effects": "df2707247b51177c9dcd9f7763a01777ac4a506a24fcee59da309f276c711c06",
+    "plans": 7,
+    "proof": "71fcbd34b7d65dc84fd59c6e106a27862872e8869a3832cd4a46f0d0ead9c602",
+    "selectors": "cfa1e93d7d70315981288fce002336f4bf9cb36d37786fefa7a9fe041eba6543",
+    "tests": [
+      10,
+      0,
+      2
+    ]
+  }
+]

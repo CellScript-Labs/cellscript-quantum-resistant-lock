@@ -1,5 +1,7 @@
 # Quantum Resistant Lock Scripts in CellScript
 
+[Signed replay on 0.40](research/checked-v17/) covers 2 entries and 41 proof records in each admission mode. Both modes passed 13 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+
 **[0.40 default build](docs/DEFAULT.md)** · 16 paired numeric exits match, including 11 rejections. [Signed SDK replay](research/mixed-bundle/)
 
 [Signing checkpoints](research/checkpoint-review/) · Both SDKs reproduced six SLH-DSA requests and the packed transactions after each approval. The two signer orders agreed on the final bytes.
