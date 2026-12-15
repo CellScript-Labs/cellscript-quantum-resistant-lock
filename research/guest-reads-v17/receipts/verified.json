@@ -1,0 +1,82 @@
+[
+  {
+    "transaction": "0x615c4c820bb44326aca799a434e3c23286bc05fe7bd19fae4249c0cb972166c0",
+    "group": [
+      0,
+      2
+    ],
+    "translated": false,
+    "name": "policy",
+    "policy": "0x93efac268213df9fd51afb67ef9dfbee8d9f16ea4bf2a60c937879d0c6de9bbc",
+    "verifier": "0x427c6193bf27e41eab2e6ad8f7bf117d84d310c2b2d26f8de0527e401456254d",
+    "deployment": "0xfb7037159b05ce39ab0a1e7cbecf7fc7d8015a0e2cfff2a2393822a3a9c416f5",
+    "digest": "0xf90bc927d4816d5507ce032d2de022d24245bef85497b3c1c0a9bd6fbf5b5e6f",
+    "descriptor": "f558a67200fd33033979e73458bcc57e027c1c6aae715e6549c72090c84bc577"
+  },
+  {
+    "transaction": "0x615c4c820bb44326aca799a434e3c23286bc05fe7bd19fae4249c0cb972166c0",
+    "group": [
+      1
+    ],
+    "translated": false,
+    "name": "policy",
+    "policy": "0x93efac268213df9fd51afb67ef9dfbee8d9f16ea4bf2a60c937879d0c6de9bbc",
+    "verifier": "0x427c6193bf27e41eab2e6ad8f7bf117d84d310c2b2d26f8de0527e401456254d",
+    "deployment": "0xfb7037159b05ce39ab0a1e7cbecf7fc7d8015a0e2cfff2a2393822a3a9c416f5",
+    "digest": "0xe13e2bd6858408212a4c49d87f3805c394f2e6269e46646dcb326f5f1b5dfaa4",
+    "descriptor": "9cd420d51237191d2f93bb886994226466eaab6586b7bb61d1d28b969d6b9dec"
+  },
+  {
+    "transaction": "0x6f8a0c4e11a1fd50a140ac6f56cc75cad31c657c71384db2016fbc03397abd8a",
+    "group": [
+      0
+    ],
+    "translated": false,
+    "name": "policy",
+    "policy": "0x93efac268213df9fd51afb67ef9dfbee8d9f16ea4bf2a60c937879d0c6de9bbc",
+    "verifier": "0x427c6193bf27e41eab2e6ad8f7bf117d84d310c2b2d26f8de0527e401456254d",
+    "deployment": "0xfb7037159b05ce39ab0a1e7cbecf7fc7d8015a0e2cfff2a2393822a3a9c416f5",
+    "digest": "0x92c74a34c53331aaf29b35746aaa8c4031ada3c2d9825ee1448d3a70729174ab",
+    "descriptor": "86793485bce12c8edbb78379b4aebe31037f39f2c5b92bdc580ee824c20591b5"
+  },
+  {
+    "transaction": "0x3ac4fc8d05dfc95adfb91da914cfa52af97879520583bf3e677a9adeb3b1cc4f",
+    "group": [
+      0,
+      2
+    ],
+    "translated": true,
+    "name": "policy",
+    "policy": "0x93efac268213df9fd51afb67ef9dfbee8d9f16ea4bf2a60c937879d0c6de9bbc",
+    "verifier": "0x427c6193bf27e41eab2e6ad8f7bf117d84d310c2b2d26f8de0527e401456254d",
+    "deployment": "0xfb7037159b05ce39ab0a1e7cbecf7fc7d8015a0e2cfff2a2393822a3a9c416f5",
+    "digest": "0xb08e6a7eac1e8e7c963e9a5d3baf871d10ac29e2c02f143622c17c586b90bb14",
+    "descriptor": "42e6c30a3ab75de6df4c3d46de4fd0d64c81cca760e5bb5de4042a472c8798e2"
+  },
+  {
+    "transaction": "0x3ac4fc8d05dfc95adfb91da914cfa52af97879520583bf3e677a9adeb3b1cc4f",
+    "group": [
+      1
+    ],
+    "translated": true,
+    "name": "policy",
+    "policy": "0x93efac268213df9fd51afb67ef9dfbee8d9f16ea4bf2a60c937879d0c6de9bbc",
+    "verifier": "0x427c6193bf27e41eab2e6ad8f7bf117d84d310c2b2d26f8de0527e401456254d",
+    "deployment": "0xfb7037159b05ce39ab0a1e7cbecf7fc7d8015a0e2cfff2a2393822a3a9c416f5",
+    "digest": "0xe6f830c8dd9289e0a9f032eba3ddef3f806a79037e670c54bef5cf6a381bee8e",
+    "descriptor": "fdf3a4e92b54e19434e994f68f6871b1ef76097cf14da9a71d15250bf587c673"
+  },
+  {
+    "transaction": "0x1b171249a2bfa1dc7db91ce1efd297d590a5e544b0916e9131bd47620069ee2d",
+    "group": [
+      0
+    ],
+    "translated": true,
+    "name": "policy",
+    "policy": "0x93efac268213df9fd51afb67ef9dfbee8d9f16ea4bf2a60c937879d0c6de9bbc",
+    "verifier": "0x427c6193bf27e41eab2e6ad8f7bf117d84d310c2b2d26f8de0527e401456254d",
+    "deployment": "0xfb7037159b05ce39ab0a1e7cbecf7fc7d8015a0e2cfff2a2393822a3a9c416f5",
+    "digest": "0xe595ed3be3d9acfd10f4ac1af3f2af3150a4bad76769fe5f7c5cf2474e3411a6",
+    "descriptor": "1af345d2fb7b3cfaa2947ddc6a0c4450b18359db2777fffe5f3b17419317a8c9"
+  }
+]

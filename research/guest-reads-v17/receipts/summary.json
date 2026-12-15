@@ -1,0 +1,14 @@
+{
+  "deployments": 1,
+  "spends": 4,
+  "verifiers": 1,
+  "acceptedGroups": 6,
+  "rejectedGroups": 14,
+  "missingLockControls": 2,
+  "verifierExecutions": 19,
+  "messageReconstructions": 19,
+  "deliveredBytes": 695242,
+  "events": 699,
+  "updates": 160,
+  "rejectedMutations": 138
+}
