@@ -146,8 +146,16 @@ fn scenarios() -> Vec<Case> {
         let mut raw = vec![128, first, threshold, flags.len() as u8];
         for &flag in flags {
             raw.push(flag);
-            let sig = if flag & 1 == 1 { 7856 } else { 0 };
-            raw.resize(raw.len() + 32 + sig, 0);
+            let (pk, sig) = match flag >> 1 {
+                48 | 54 => (32, 17088),
+                49 | 55 => (32, 7856),
+                50 | 56 => (48, 35664),
+                51 | 57 => (48, 16224),
+                52 | 58 => (64, 49856),
+                53 | 59 => (64, 29792),
+                _ => (32, 7856),
+            };
+            raw.resize(raw.len() + pk + if flag & 1 == 1 { sig } else { 0 }, 0);
         }
         raw.resize((raw.len() as i32 + delta) as usize, 0);
         let witness = packed::WitnessArgs::new_builder().lock(Some(Bytes::from(raw)).pack()).build().as_bytes().to_vec();
@@ -164,6 +172,21 @@ fn scenarios() -> Vec<Case> {
         policy("too many required", 2, 1, &[99, 110], 0, false),
         policy("truncated", 1, 1, &[99], -1, false),
         policy("trailing byte", 1, 1, &[99], 1, false),
+        policy("SHA2-128f", 1, 1, &[97], 0, true),
+        policy("SHA2-192f", 1, 1, &[101], 0, true),
+        policy("SHA2-192s", 1, 1, &[103], 0, true),
+        policy("SHA2-256f", 1, 1, &[105], 0, true),
+        policy("SHA2-256s", 1, 1, &[107], 0, true),
+        policy("SHAKE-128f", 1, 1, &[109], 0, true),
+        policy("SHAKE-192f", 1, 1, &[113], 0, true),
+        policy("SHAKE-192s", 1, 1, &[115], 0, true),
+        policy("SHAKE-256f", 1, 1, &[117], 0, true),
+        policy("SHAKE-256s", 1, 1, &[119], 0, true),
+        policy("wide mixed", 2, 2, &[105, 113], 0, true),
+        policy("wide missing last byte", 2, 2, &[105, 113], -1, false),
+        policy("unsigned 256 then 192", 0, 1, &[104, 113], 0, true),
+        policy("parameter below range", 1, 1, &[95], 0, false),
+        policy("parameter above range", 1, 1, &[121], 0, false),
     ]
 }
 

@@ -1,38 +1,56 @@
 # Default build and signed replay
 
-The [compiler pin](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9) uses Edition 2027, authoring v16.
-16 paired numeric exits match, including 11 rejections. The policy checks the selected envelope. The original verifier handles SLH-DSA. Rotation uses two policy groups and the return spends under a different policy. The 15,848-byte witness stays in its original slot.
+The [compiler pin](https://github.com/CellScript-Labs/CellScript/commit/ff66ab053e07440c522b0b68929be8cb2570d69d) uses Edition 2027, authoring v17.
 
-| Corpus | Program | Pairs | Accepted | Group cycles | Tx bytes | ELF B | CKB | Stack B | Touched B |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [policy](policy.json) | Rust | 16 | 5 | 329,543,486 | 139,588 | 222,248 | 222,309 | 250,560 | 1,724,416 |
-| [policy](policy.json) | CellScript | 16 | 5 | 283,341,157 | 140,180 | 6,376 | 6,437 | 3,136 | 16,384 |
+The [shared policy](../src/main.cell) reads the WitnessArgs and threshold
+headers on demand. It checks all twelve upstream SHA2 and SHAKE layouts
+without allocating a full signature buffer. The structural action checks
+the record sequence, required prefix, threshold and final length. It never
+authenticates a signature.
 
-Each program runs once per fixture. Cycles and serialized transaction
-bytes are sums. The rows include rejected cases. Code dependency changes
-can change transaction length. Stack and touched guest page bytes are
-observed maxima for the initial program. Code Cell capacity assumes the
-recorded deployment layout. Include separate verifier dependencies when
-estimating the total capacity. Group cycles include any executed verifier.
-The JSON rows retain individual observations.
+The [spending Lock](../policy/src/main.cell) handles the witness table, header
+and unsigned prefix. The first signature transfers control to the pinned
+upstream verifier, which checks the full original policy in order. Truncated
+slices retain the original program's failure. The script argument commitment
+is checked after the signatures. A bad signature followed by excess data
+must fail at the signature.
+
+## Results
+
+The [original 16 pairs](policy.json) and [23 additional pairs](parameters.json)
+agree on all 39 numerical exits, including 20 rejects. The additional pairs
+include all twelve signed parameter sets, a mixed 85,658-byte first witness,
+a leading unsigned 256-bit key, invalid identifiers, missing and malformed
+witnesses, truncation and competing failures. The [25 structural
+fixtures](measurements.json) exercise the diagnostic action separately.
+Four [signed node spends](signed.json) use the two 128s variants. All other
+parameter sets have VM evidence. The C and hybrid implementations have
+separate builds and are outside this Rust comparison.
+
+| Program | Scope | Cycles total / max | Tx B total / max | Witness vector B total / max | Payload B total / max | Instructions total / max | ECALL total / max | Peak stack B | Peak touched B | ELF B | Code CKB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| policy | Rust | 329,543,486 / 59,838,763 | 139,588 / 16,133 | 135,012 / 15,847 | 134,820 / 15,835 | 235,372,653 / 42,043,626 | 190 / 13 | 250,560 | 1,724,416 | 222,248 | 222,309 |
+| policy | CellScript + verifier | 333,728,540 / 62,008,208 | 140,180 / 16,170 | 135,012 / 15,847 | 134,820 / 15,835 | 238,933,030 / 43,492,827 | 293 / 26 | 250,560 | 1,724,416 | 228,720 | 228,842 |
+| parameters | Rust | 1,467,487,937 / 246,591,472 | 527,916 / 85,956 | 521,340 / 85,670 | 521,072 / 85,658 | 1,030,160,208 / 173,233,574 | 257 / 13 | 342,768 | 1,851,392 | 222,248 | 222,309 |
+| parameters | CellScript + verifier | 1,446,749,309 / 242,332,857 | 528,767 / 85,993 | 521,340 / 85,670 | 521,072 / 85,658 | 1,014,930,762 / 170,116,456 | 498 / 26 | 342,768 | 1,851,392 | 228,720 | 228,842 |
+
+Each total / peak includes rejects. Transaction sizes include the extra
+37-byte dependency. The two signing digests differ because the transaction
+identities differ. Stack and touched memory are maxima per VM generation.
+The deployed size includes both images for the translated arm. Individual
+VM costs and the missing-verifier control remain in the JSON records.
 
 ## Reproduce
 
-Start with a full Git clone, the [project toolchain](../README.md#reproduce)
-and Node 22.18 or newer with npm. From the repository root, run
+Use the [toolchain](../README.md#reproduce) and run these commands from
+the repository root.
 
-```sh
-./research/mixed-bundle/replay.sh
-```
+~~~sh
+./scripts/reference.sh
+cargo run --locked
+cargo test --locked --test replay --test witness --test failure_abi_evidence
+cargo test --locked --manifest-path node/Cargo.toml receipts::
+~~~
 
-This includes the paired VM suite and [offline node replay](signed.json).
-The [signed review](../research/mixed-bundle/) checks transaction bytes
-through the generated Developer and Architect builders. The two modes
-share the same [compiler revision](../compiler.rev) and use the
-[pinned SDK](../research/mixed-bundle/sdk.rev).
-
-The selected deployment identities are part of these fixtures. Any ELF
-change requires fresh dependency resolution and signature review.
-The [earlier project](https://github.com/CellScript-Labs/cellscript-quantum-resistant-lock/tree/cc76f1002a54dda51d2c4a54d69edac8c9bbb2dd)
-preserves its original artifacts and measurements. No production
-equivalence or mainnet deployment is claimed.
+The [earlier SDK replay](https://github.com/CellScript-Labs/cellscript-quantum-resistant-lock/tree/1a31e4e519d5b8b135a267197c8ad173b04a3b38/research/mixed-bundle)
+used its own deployment hashes. No production equivalence is claimed.

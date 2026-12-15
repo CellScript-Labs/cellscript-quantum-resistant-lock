@@ -64,7 +64,18 @@ fn bind_upstream_programs_ordered_inputs_and_exits() {
 
                 row
             };
-            assert_eq!(stable(h.clone()), stable(a.clone()));
+            // The pinned upstream input, exit, hashes and costs remain identical.
+            // New counters are independently checked by the signed VM replay.
+            let mut observed = stable(h.clone());
+            let vm = &mut observed["upstream"]["generations"][0];
+            for field in ["instructions", "ecalls"] {
+                assert!(vm.as_object_mut().unwrap().remove(field).unwrap().as_u64().unwrap() > 0);
+            }
+            let arm = observed["upstream"].as_object_mut().unwrap();
+            let packed = arm.remove("witness_vector_bytes").unwrap().as_u64().unwrap();
+            let raw = arm.remove("witness_payload_bytes").unwrap().as_u64().unwrap();
+            assert!(packed > raw);
+            assert_eq!(observed, stable(a.clone()));
             assert_eq!(stable(a.clone()), stable(b.clone()));
             changed += usize::from(previous != upstream);
             rejects += usize::from(upstream != 0);

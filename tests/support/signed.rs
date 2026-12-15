@@ -20,6 +20,17 @@ enum Change {
     NoRequiredKey,
     BelowThreshold,
     InvalidShakeSignature,
+    TwoWide,
+    AfterUnsigned,
+    BadId,
+    MissingSlot,
+    Malformed,
+    EmptyLock,
+    TruncatedKey,
+    TruncatedSignature,
+    InvalidBeforeTail,
+    BadArgs,
+    HeaderBeforeArgs,
 }
 
 fn digest(personal: &[u8], data: &[u8]) -> [u8; 32] {
@@ -30,7 +41,7 @@ type SignFn<'a> = &'a dyn Fn(&[u8; 32]) -> Vec<u8>;
 
 struct Key<'a> {
     flag: u8,
-    public: [u8; 32],
+    public: Vec<u8>,
     sign: SignFn<'a>,
 }
 
@@ -46,6 +57,8 @@ fn run(program: &[u8], verifier: Option<&[u8]>, change: Change, keys: &[Key<'_>]
     // Keep the first ten fixtures byte-for-byte identical. Index 3 is
     // their historical unsigned placeholder. The mixed set uses real keys.
     let (mut header, records): ([u8; 4], &[(usize, bool)]) = match change {
+        TwoWide => ([128, 2, 2, 2], &[(0, true), (1, true)]),
+        AfterUnsigned => ([128, 0, 1, 2], &[(0, false), (1, true)]),
         ShakeSigned => ([128, 1, 1, 1], &[(2, true)]),
         FirstAndLast | InvalidShakeSignature => ([128, 1, 2, 3], &[(0, true), (1, false), (2, true)]),
         FirstAndMiddle => ([128, 1, 2, 3], &[(0, true), (1, true), (2, false)]),
@@ -54,7 +67,7 @@ fn run(program: &[u8], verifier: Option<&[u8]>, change: Change, keys: &[Key<'_>]
         OneOfTwo | MissingFirst => ([128, 1, 1, 2], &[(0, change == OneOfTwo), (3, false)]),
         _ => ([128, 1, 1, 1], &[(0, change != Unsigned)]),
     };
-    if change == BadHeader {
+    if matches!(change, BadHeader | HeaderBeforeArgs) {
         header[0] = 0;
     }
     if change == ZeroThreshold {
@@ -63,11 +76,14 @@ fn run(program: &[u8], verifier: Option<&[u8]>, change: Change, keys: &[Key<'_>]
     let mut binding = header.to_vec();
     for &(i, _) in records {
         binding.push(keys[i].flag);
-        binding.extend(keys[i].public);
+        binding.extend(&keys[i].public);
     }
     let mut args = digest(b"ckb-sphincs+-sct", &binding).to_vec();
     if change == OtherKeyHash {
         *args.last_mut().unwrap() ^= 1;
+    }
+    if matches!(change, BadArgs | HeaderBeforeArgs) {
+        args.pop();
     }
     let lock = ctx.build_script_with_hash_type(&code, ScriptHashType::Data2, Bytes::from(args)).unwrap();
     let input = packed::CellOutput::new_builder().lock(lock.clone()).capacity(50_000_000_000u64).build();
@@ -94,39 +110,68 @@ fn run(program: &[u8], verifier: Option<&[u8]>, change: Change, keys: &[Key<'_>]
     for &(i, present) in records {
         let key = &keys[i];
         bytes.push(key.flag + u8::from(present));
-        bytes.extend(key.public);
+        bytes.extend(&key.public);
         if present {
             let mut sig = (key.sign)(&message);
-            if change == InvalidSignature || (change == InvalidShakeSignature && i == 2) {
+            if matches!(change, InvalidSignature | InvalidBeforeTail) || (change == InvalidShakeSignature && i == 2) {
                 sig[0] ^= 1;
             }
             bytes.extend(sig);
         }
     }
-    if change == Extra {
-        bytes.push(0);
+    match change {
+        Extra | InvalidBeforeTail => bytes.push(0),
+        BadId => bytes[4] = 120,
+        EmptyLock => bytes.clear(),
+        TruncatedKey => bytes.truncate(6),
+        TruncatedSignature => {
+            bytes.pop();
+        }
+        _ => (),
     }
     let witness = packed::WitnessArgs::new_builder().lock((change != MissingLock).then(|| Bytes::from(bytes)).pack()).build();
-    let tx = raw.as_advanced_builder().witness(witness.as_bytes().pack()).build();
+    let tx = match change {
+        MissingSlot => raw,
+        Malformed => raw.as_advanced_builder().witness(Bytes::from_static(b"short").pack()).build(),
+        _ => raw.as_advanced_builder().witness(witness.as_bytes().pack()).build(),
+    };
     let limit = 3_500_000_000;
     let result = ctx.verify_tx(&tx, limit);
     let group = cost_trace::measure(&ctx, &tx, &lock, ScriptGroupType::Lock, limit);
     assert_eq!(group.status, "measured", "{:?}", group.unavailable_reason);
-    let accept = matches!(change, Signed | OneOfTwo | ShakeSigned | FirstAndLast | FirstAndMiddle);
+    let accept = matches!(change, Signed | TwoWide | AfterUnsigned | OneOfTwo | ShakeSigned | FirstAndLast | FirstAndMiddle);
     assert_eq!(result.is_ok(), accept, "{change:?}: {result:?}");
     assert_eq!(group.exit_code == Some(0), accept);
-    let delegated = verifier.is_some() && (accept || matches!(change, InvalidSignature | OtherKeyHash | InvalidShakeSignature));
+    let delegated = verifier.is_some()
+        && (accept
+            || matches!(
+                change,
+                InvalidSignature
+                    | OtherKeyHash
+                    | InvalidShakeSignature
+                    | Extra
+                    | BelowThreshold
+                    | EmptyLock
+                    | TruncatedKey
+                    | TruncatedSignature
+                    | InvalidBeforeTail
+                    | BadArgs
+            ));
     assert_eq!(group.vms.len(), if delegated { 2 } else { 1 });
+    assert_eq!(group.authoritative_cycles, group.stepped_cycles);
     let mut generations = vec![];
     for (i, vm) in group.vms.iter().enumerate() {
         let elf = if i == 0 { program } else { verifier.unwrap() };
         assert_eq!(vm.program_sha256, hex::encode(Sha256::digest(elf)));
         assert_eq!(vm.generation, i as u64);
         generations.push(json!({"generation":i,"sha256":vm.program_sha256,"elf_bytes":elf.len(),
-            "code_cell_shannons":(elf.len() as u64+61)*100_000_000,"stack_bytes":vm.observed_stack_bytes,"touched_bytes":vm.touched_guest_page_bytes}));
+            "code_cell_shannons":(elf.len() as u64+61)*100_000_000,"stack_bytes":vm.observed_stack_bytes,"touched_bytes":vm.touched_guest_page_bytes,
+            "instructions":vm.instructions.values().sum::<u64>(), "ecalls":vm.syscalls.values().sum::<u64>()}));
     }
     json!({"exit":group.exit_code,"group_cycles":group.authoritative_cycles,"generations":generations,
         "signing_digest":hex::encode(message),"script_hash":hex::encode(lock.calc_script_hash().as_slice()),
+        "witness_vector_bytes":tx.data().witnesses().as_slice().len(),
+        "witness_payload_bytes":tx.data().witnesses().into_iter().map(|w|w.raw_data().len()).sum::<usize>(),
         "witness_digest":hex::encode(Sha256::digest(tx.data().witnesses().as_slice())),"tx_bytes":tx.data().as_slice().len()})
 }
 
@@ -156,10 +201,10 @@ fn signed_lock_replay() {
     let (middle, middle_key) = KG::keygen_with_seeds(&[4; 16], &[5; 16], &[6; 16]);
     let (last, last_key) = fips205::slh_dsa_shake_128s::KG::keygen_with_seeds(&[7; 16], &[8; 16], &[9; 16]);
     let keys = [
-        Key { flag: 98, public: public.into_bytes(), sign: &|d| key.try_sign(d, &[], false).unwrap().to_vec() },
-        Key { flag: 98, public: middle.into_bytes(), sign: &|d| middle_key.try_sign(d, &[], false).unwrap().to_vec() },
-        Key { flag: 110, public: last.into_bytes(), sign: &|d| last_key.try_sign(d, &[], false).unwrap().to_vec() },
-        Key { flag: 110, public: [0x32; 32], sign: &|_| unreachable!("unsigned historical record") },
+        Key { flag: 98, public: public.into_bytes().to_vec(), sign: &|d| key.try_sign(d, &[], false).unwrap().to_vec() },
+        Key { flag: 98, public: middle.into_bytes().to_vec(), sign: &|d| middle_key.try_sign(d, &[], false).unwrap().to_vec() },
+        Key { flag: 110, public: last.into_bytes().to_vec(), sign: &|d| last_key.try_sign(d, &[], false).unwrap().to_vec() },
+        Key { flag: 110, public: vec![0x32; 32], sign: &|_| unreachable!("unsigned historical record") },
     ];
     let mut rows = vec![];
     for (change, exit) in [
@@ -196,4 +241,77 @@ fn signed_lock_replay() {
     std::fs::write("target/policy.json", serde_json::to_string_pretty(&data).unwrap() + "\n").unwrap();
     let recorded = std::fs::read_to_string("docs/policy.json").unwrap();
     assert_eq!(serde_json::from_str::<Value>(&recorded).unwrap(), data);
+}
+
+#[test]
+fn all_parameter_sets_and_ordering() {
+    use Change::*;
+    use fips205::traits::{KeyGen, SerDes, Signer};
+    let elf = std::fs::read("target/artifacts/policy.elf").unwrap();
+    let parent = cellscript::strip_vm_abi_trailer(&elf);
+    let original = std::fs::read("target/upstream.elf").unwrap();
+    let mut rows = vec![];
+    let mut compare = |name: &str, case, keys: &[Key<'_>], expected| {
+        let a = run(&original, None, case, keys);
+        assert_eq!(a["exit"], expected, "{name}: {case:?}");
+        let b = run(parent, Some(&original), case, keys);
+        assert_eq!(a["exit"], b["exit"], "{name}: {case:?}");
+        assert_eq!(a["tx_bytes"].as_u64().unwrap() + 37, b["tx_bytes"]);
+        for field in ["witness_vector_bytes", "witness_payload_bytes"] {
+            assert_eq!(a[field], b[field]);
+        }
+        if case == TwoWide {
+            assert!(a["witness_payload_bytes"].as_u64().unwrap() > 65536);
+        }
+        rows.push(json!({"parameter":name,"case":case,"upstream":a,"cellscript":b}));
+    };
+    // Deterministic public test seeds. Each arm signs its own dependency list.
+    macro_rules! vector {
+        ($family:ident, $id:literal, $seed:literal) => {{
+            use fips205::$family::{KG, N};
+            let (pk, sk) = KG::keygen_with_seeds(&[$seed; N], &[2; N], &[3; N]);
+            (pk.into_bytes().to_vec(), move |d: &[u8; 32]| sk.try_sign(d, &[], false).unwrap().to_vec(), $id << 1)
+        }};
+    }
+    macro_rules! single {
+        ($family:ident,$id:literal) => {{
+            let (public, sign, flag) = vector!($family, $id, 1);
+            compare(stringify!($family), Signed, &[Key { flag, public, sign: &sign }], 0);
+        }};
+    }
+    single!(slh_dsa_sha2_128f, 48);
+    single!(slh_dsa_sha2_128s, 49);
+    single!(slh_dsa_sha2_192f, 50);
+    single!(slh_dsa_sha2_192s, 51);
+    single!(slh_dsa_sha2_256f, 52);
+    single!(slh_dsa_sha2_256s, 53);
+    single!(slh_dsa_shake_128f, 54);
+    single!(slh_dsa_shake_128s, 55);
+    single!(slh_dsa_shake_192f, 56);
+    single!(slh_dsa_shake_192s, 57);
+    single!(slh_dsa_shake_256f, 58);
+    single!(slh_dsa_shake_256s, 59);
+    let (pk1, sign1, f1) = vector!(slh_dsa_sha2_256f, 52, 4);
+    let (pk2, sign2, f2) = vector!(slh_dsa_shake_192f, 56, 5);
+    let keys = [Key { flag: f1, public: pk1, sign: &sign1 }, Key { flag: f2, public: pk2, sign: &sign2 }];
+    compare("mixed", TwoWide, &keys, 0);
+    compare("mixed", AfterUnsigned, &keys, 0);
+    let (public, sign, flag) = vector!(slh_dsa_sha2_128f, 48, 6);
+    let keys = [Key { flag, public, sign: &sign }];
+    for (case, code) in [
+        (BadId, 40),
+        (MissingSlot, 71),
+        (Malformed, 72),
+        (EmptyLock, -1),
+        (TruncatedKey, -1),
+        (TruncatedSignature, -1),
+        (InvalidBeforeTail, -1),
+        (BadArgs, 75),
+        (HeaderBeforeArgs, 41),
+    ] {
+        compare("slh_dsa_sha2_128f", case, &keys, code);
+    }
+    let report = json!({"pairs":rows});
+    std::fs::write("target/parameters.json", serde_json::to_string_pretty(&report).unwrap() + "\n").unwrap();
+    assert_eq!(report, serde_json::from_slice::<Value>(&std::fs::read("docs/parameters.json").unwrap()).unwrap());
 }

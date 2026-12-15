@@ -6,11 +6,23 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "quantum-resistant-lock-policy"
 version = "0.1.0"
-source_hash = "2be98a4fed0c9ab9ac4b98be76005af156501df351e9cb0ffbdca0fc32a932a7"
+source_hash = "8b3644c23e9509ff2d6dd7d89d758d8b76f6781f039c53b1fdc01a1090e1958e"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 
 [root]
-manifest_digest = "sha256:7efc977fafaca242efd11d953affbe334b30d5b90616af3618b2bdc20889111e"
+manifest_digest = "sha256:4faa806fd2e7f84190ce38b1df7e66a92d60144ef0d7b00d3bf3b76dbbeb9e7f"
 
-[dependencies]
+[root.dependencies]
+slh_policy = "slh_policy@0.1.0|path:../src|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"
+
+[dependencies."slh_policy@0.1.0|path:../src|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"]
+name = "slh_policy"
+version = "0.1.0"
+source_hash = "7492370aea5c42cb53ef223cacbb7d9be8ae54fe308d311aa32c36155cbbfacf"
+manifest_digest = "sha256:859a5472d51c792e6728613908e90c1d860ce0d29ffe0648991297278cd3784f"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[dependencies."slh_policy@0.1.0|path:../src|compiler=3d302e33332e302d616c7068612e32|env=default|features=default".source.Path]
+path = "../src"

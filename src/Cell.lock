@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "slh_policy"
+version = "0.1.0"
+source_hash = "7492370aea5c42cb53ef223cacbb7d9be8ae54fe308d311aa32c36155cbbfacf"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:859a5472d51c792e6728613908e90c1d860ce0d29ffe0648991297278cd3784f"
+
+[dependencies]

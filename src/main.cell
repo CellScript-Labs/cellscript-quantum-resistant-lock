@@ -1,31 +1,111 @@
-module slh_dsa::threshold;
+// SPDX-License-Identifier: MIT
+module slh_policy;
 
-// Structural policy for SHA2-128s and SHAKE-128s records.
-// Signature presence is distinct from signature verification.
-pub action verify() {
-    let data = witness::bounded_lock(witness::args(0), 65536);
-    require data.size > 4;
-    require witness::byte(data, 0) == 128;
-    let first = witness::byte(data, 1);
-    let threshold = witness::byte(data, 2);
-    let keys = witness::byte(data, 3);
-    require threshold > 0;
-    require first <= threshold;
-    require threshold <= keys;
-    let mut cursor = 4;
-    let mut present = 0;
-    for i in 0..keys {
-        let flag = witness::byte(data, cursor);
-        require (flag == 98) || (flag == 99) || (flag == 110) || (flag == 111);
-        cursor = cursor + 33;
-        if (flag == 99) || (flag == 111) {
-            present = present + 1;
-            cursor = cursor + 7856;
-        } else {
-            require i >= first;
-        }
-        require cursor <= data.size;
+struct WitnessHeader has fixed, serializable {
+    total: u32,
+    lock_start: u32,
+    input_start: u32,
+    output_start: u32,
+}
+
+struct ThresholdHeader has fixed, serializable {
+    version: u8,
+    required: u8,
+    threshold: u8,
+    keys: u8,
+}
+
+const HEADER: u64 = encoded_size::<WitnessHeader>();
+const LOCK: u64 = HEADER + 4;
+
+pub enum PolicyStatus {
+    Complete,
+    InvalidParameter,
+    BadHeader,
+    BadThreshold,
+    MissingRequired,
+    TrailingData,
+    BadWitness,
+    MissingLock,
+    Truncated,
+    NeedsSignature,
+}
+
+fn bytes_field(slot: SourceView, a: u64, b: u64) -> bool {
+    return a == b || (b >= a + 4 && witness::u32_le(slot, a) == b - a - 4);
+}
+
+// Parameter IDs 48..53 are SHA2 and 54..59 are SHAKE, with the same six
+// layouts in each family. Bit zero of the wire flag denotes a signature.
+fn public_key_bytes(layout: u64) -> u64 {
+    if layout < 2 { return 32; }
+    if layout < 4 { return 48; }
+    return 64;
+}
+
+fn signature_bytes(layout: u64) -> u64 {
+    return match layout {
+        0 => 17088,
+        1 => 7856,
+        2 => 35664,
+        3 => 16224,
+        4 => 49856,
+        _ => 29792,
+    };
+}
+
+// The upstream verifier authenticates each signed record immediately.
+// Authorization must not surface errors from later records before that step.
+// The independent structural action can inspect every record without crypto.
+pub fn inspect(slot: SourceView, structural_only: bool) -> PolicyStatus {
+    let n = witness::size(slot);
+    if n < HEADER { return PolicyStatus::BadWitness; }
+    if witness::view_at::<WitnessHeader>(slot, 0).total as u64 != n
+        || witness::view_at::<WitnessHeader>(slot, 0).lock_start as u64 != HEADER {
+        return PolicyStatus::BadWitness;
     }
-    require present == threshold;
-    require cursor == data.size;
+    let end = witness::view_at::<WitnessHeader>(slot, 0).input_start as u64;
+    let output = witness::view_at::<WitnessHeader>(slot, 0).output_start as u64;
+    if end < HEADER || output < end || n < output
+        || !bytes_field(slot, HEADER, end)
+        || !bytes_field(slot, end, output)
+        || !bytes_field(slot, output, n) { return PolicyStatus::BadWitness; }
+    if end == HEADER { return PolicyStatus::MissingLock; }
+    let start = LOCK + encoded_size::<ThresholdHeader>();
+    if end < start { return PolicyStatus::Truncated; }
+    if end == start || witness::view_at::<ThresholdHeader>(slot, LOCK).version != 128 {
+        return PolicyStatus::BadHeader;
+    }
+    let first = witness::view_at::<ThresholdHeader>(slot, LOCK).required as u64;
+    let threshold = witness::view_at::<ThresholdHeader>(slot, LOCK).threshold as u64;
+    let keys = witness::view_at::<ThresholdHeader>(slot, LOCK).keys as u64;
+    if threshold == 0 || first > threshold || threshold > keys { return PolicyStatus::BadHeader; }
+    let mut cursor = start;
+    let mut present: u64 = 0;
+    for i in 0..keys {
+        if cursor >= end { return PolicyStatus::Truncated; }
+        let flag = witness::byte(slot, cursor);
+        let parameter = flag / 2;
+        if parameter < 48 || parameter > 59 { return PolicyStatus::InvalidParameter; }
+        let layout = (parameter - 48) % 6;
+        cursor += 1 + public_key_bytes(layout);
+        if cursor > end { return PolicyStatus::Truncated; }
+        if flag % 2 == 1 {
+            cursor += signature_bytes(layout);
+            if cursor > end { return PolicyStatus::Truncated; }
+            if !structural_only { return PolicyStatus::NeedsSignature; }
+            present += 1;
+            if present > threshold { return PolicyStatus::BadThreshold; }
+        } else if i < first {
+            return PolicyStatus::MissingRequired;
+        }
+    }
+    if present != threshold { return PolicyStatus::BadThreshold; }
+    if cursor != end { return PolicyStatus::TrailingData; }
+    return PolicyStatus::Complete;
+}
+
+// Diagnostic only. It proves framing and counts, never signature validity.
+pub action verify() {
+    require inspect(source::input_view(0), true) == PolicyStatus::Complete;
 }

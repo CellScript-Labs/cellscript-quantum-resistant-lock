@@ -41,8 +41,6 @@ fn main() {
             program.metadata.runtime.proof_plan.len(),
             strict.issue_count
         );
-        for issue in strict.issues {
-            println!("  {issue:?}");
-        }
+        assert_eq!(strict.issue_count, 0, "{name}: {:?}", strict.issues);
     }
 }

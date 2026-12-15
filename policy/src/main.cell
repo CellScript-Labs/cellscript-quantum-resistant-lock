@@ -5,46 +5,30 @@ error PolicyError {
     InvalidMultisigHeader = 41,
     ThresholdNotMet = 42,
     RequireFirstNNotMet = 43,
-    LeftOverData = 44,
+    NoWitness = 71,
+    InvalidWitness = 72,
     LockMissing = 73,
 }
 
-// Structural policy for SHA2-128s and SHAKE-128s records.
-// Signature presence is distinct from signature verification.
-pub lock unlock() {
-    let input = source::group_input(0);
-    require ckb::cell_lock_size(input) == 85;
-    // A missing lock has equal first and second table offsets.
-    require witness::size(input) >= 16;
-    require witness::u32_le(input, 8) != witness::u32_le(input, 4) else PolicyError::LockMissing;
-    let data = witness::bounded_lock(input, 65536);
-    require data.size > 4 else PolicyError::InvalidMultisigHeader;
-    require witness::byte(data, 0) == 128 else PolicyError::InvalidMultisigHeader;
-    let first = witness::byte(data, 1);
-    let threshold = witness::byte(data, 2);
-    let keys = witness::byte(data, 3);
-    require threshold > 0 else PolicyError::InvalidMultisigHeader;
-    require first <= threshold else PolicyError::InvalidMultisigHeader;
-    require threshold <= keys else PolicyError::InvalidMultisigHeader;
-    let mut cursor = 4;
-    let mut present = 0;
-    for i in 0..keys {
-        let flag = witness::byte(data, cursor);
-        require (flag == 98) || (flag == 99) || (flag == 110) || (flag == 111) else PolicyError::InvalidParamId;
-        cursor = cursor + 33;
-        if (flag == 99) || (flag == 111) {
-            require present < threshold else PolicyError::ThresholdNotMet;
-            present = present + 1;
-            cursor = cursor + 7856;
-        } else {
-            require i >= first else PolicyError::RequireFirstNNotMet;
-        }
-        require cursor <= data.size;
-    }
-    require present == threshold else PolicyError::ThresholdNotMet;
-    require cursor == data.size else PolicyError::LeftOverData;
+use slh_policy::{inspect, PolicyStatus};
 
-    // The original Lock rechecks the complete policy and signature.
+pub lock unlock() {
+    let current = ckb::current_script_hash();
+    let mut first_input: u64 = 0;
+    while ckb::cell_lock_hash(source::input(first_input)) != current {
+        first_input += 1;
+    }
+    require first_input < witness::count() else PolicyError::NoWitness;
+    let status = inspect(source::input_view(first_input), false);
+    require status != PolicyStatus::BadWitness else PolicyError::InvalidWitness;
+    require status != PolicyStatus::MissingLock else PolicyError::LockMissing;
+    require status != PolicyStatus::BadHeader else PolicyError::InvalidMultisigHeader;
+    require status != PolicyStatus::InvalidParameter else PolicyError::InvalidParamId;
+    require status != PolicyStatus::MissingRequired else PolicyError::RequireFirstNNotMet;
+    require status != PolicyStatus::BadThreshold else PolicyError::ThresholdNotMet;
+
+    // Slicing failures, all errors after the first signature and the final
+    // argument binding must occur at their original position in the verifier.
     let verifier = Hash::from_bytes(b"\x42\x7c\x61\x93\xbf\x27\xe4\x1e\xab\x2e\x6a\xd8\xf7\xbf\x11\x7d\x84\xd3\x10\xc2\xb2\xd2\x6f\x8d\xe0\x52\x7e\x40\x14\x56\x25\x4d");
     let count = ckb::cell_count(source::cell_dep(0));
     let mut position = count;
@@ -55,7 +39,7 @@ pub lock unlock() {
         }
     }
     require position < count;
-    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\x42\x7c\x61\x93\xbf\x27\xe4\x1e\xab\x2e\x6a\xd8\xf7\xbf\x11\x7d\x84\xd3\x10\xc2\xb2\xd2\x6f\x8d\xe0\x52\x7e\x40\x14\x56\x25\x4d"), 1, 49, 0, 0, 0);
+    ckb::trusted_exec_cell_dep_no_args(position, Hash::from_bytes(b"\x42\x7c\x61\x93\xbf\x27\xe4\x1e\xab\x2e\x6a\xd8\xf7\xbf\x11\x7d\x84\xd3\x10\xc2\xb2\xd2\x6f\x8d\xe0\x52\x7e\x40\x14\x56\x25\x4d"));
     require false;
     true
 }
